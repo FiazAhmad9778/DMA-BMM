@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.33403.129
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36128.20
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BMM", "BMM\BMM.csproj", "{8087A80F-2EC2-4343-A260-05B94D2EF966}"
 EndProject
@@ -14,6 +14,15 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfiniedgeLibrary.ExceptionHandling", "InfiniedgeLibrary\InfiniedgeLibrary.ExceptionHandling\InfiniedgeLibrary.ExceptionHandling.csproj", "{DF3A40BF-79B9-430D-84D7-6381B0497962}"
 EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "BMM.ReadyRoll", "BMM.ReadyRoll\BMM.ReadyRoll.sqlproj", "{8B29A23B-B092-44CC-A527-D49AC2C9748C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DB Script", "DB Script", "{5705B2EC-FC45-4980-A994-1AE2CD049870}"
+	ProjectSection(SolutionItems) = preProject
+		D:\DB SCRIPT\Job_MarkInvoicesOverDue.sql = D:\DB SCRIPT\Job_MarkInvoicesOverDue.sql
+		D:\DB SCRIPT\Job_UpdateLoanInterest.sql = D:\DB SCRIPT\Job_UpdateLoanInterest.sql
+		D:\DB SCRIPT\procMarkInvoicesOverDue.sql = D:\DB SCRIPT\procMarkInvoicesOverDue.sql
+		D:\DB SCRIPT\Interest Work\procUpdateLoanInterest_v2_Documentation.pdf = D:\DB SCRIPT\Interest Work\procUpdateLoanInterest_v2_Documentation.pdf
+		D:\DB SCRIPT\Interest Work\SQLQuery_Create_procUpdateLoanInterest_v2.sql = D:\DB SCRIPT\Interest Work\SQLQuery_Create_procUpdateLoanInterest_v2.sql
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -79,30 +88,6 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {357C03C6-FCD4-450C-8F6D-30942A04AFBD}
-	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 7
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://tfs2017:8080/tfs/webdev
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = BMM\\BMM.csproj
-		SccProjectName1 = BMM
-		SccLocalPath1 = BMM
-		SccProjectUniqueName2 = BMM_DAL\\BMM_DAL.csproj
-		SccProjectName2 = BMM_DAL
-		SccLocalPath2 = BMM_DAL
-		SccProjectUniqueName3 = BMM_BAL\\BMM_BAL.csproj
-		SccProjectName3 = BMM_BAL
-		SccLocalPath3 = BMM_BAL
-		SccProjectUniqueName4 = BMM.Reports\\BMM_Reports.csproj
-		SccProjectName4 = BMM.Reports
-		SccLocalPath4 = BMM.Reports
-		SccProjectUniqueName5 = InfiniedgeLibrary\\InfiniedgeLibrary.ExceptionHandling\\InfiniedgeLibrary.ExceptionHandling.csproj
-		SccProjectName5 = InfiniedgeLibrary/InfiniedgeLibrary.ExceptionHandling
-		SccLocalPath5 = InfiniedgeLibrary\\InfiniedgeLibrary.ExceptionHandling
-		SccProjectUniqueName6 = BMM.ReadyRoll\\BMM.ReadyRoll.sqlproj
-		SccProjectName6 = BMM.ReadyRoll
-		SccLocalPath6 = BMM.ReadyRoll
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
 		CategoryFile = BMM.vsmdi
