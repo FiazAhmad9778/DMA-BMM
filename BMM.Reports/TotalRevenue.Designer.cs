@@ -149,6 +149,7 @@ namespace BMM_Reports
             // 
             // sqlDataSource1
             // 
+            this.sqlDataSource1.CommandTimeout = 200;
             this.sqlDataSource1.ConnectionString = "BMMConnectionString";
             this.sqlDataSource1.Name = "sqlDataSource1";
             this.sqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@StartYear", System.Data.DbType.Date, "=Parameters.StartDate.Value"));

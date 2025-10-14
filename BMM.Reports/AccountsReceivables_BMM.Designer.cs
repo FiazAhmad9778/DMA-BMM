@@ -1,3 +1,5 @@
+using System.Configuration;
+
 namespace BMM.Reports
 {
     partial class AccountsReceivables_BMM
@@ -170,11 +172,12 @@ namespace BMM.Reports
             this.textBox58.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.textBox58.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right;
             this.textBox58.Style.VerticalAlign = Telerik.Reporting.Drawing.VerticalAlign.Bottom;
-            this.textBox58.Value = "= Format(\"{0:C}\", Sum(Fields.ServiceFeeDue))";
+            this.textBox58.Value = "= Format(\"{0:C}\", Sum(Fields.ServiceFeeDue))\r\n";
             // 
             // accountsReceivablesSqlDataSource
             // 
-            this.accountsReceivablesSqlDataSource.ConnectionString = "BMMConnectionString";
+            this.accountsReceivablesSqlDataSource.CommandTimeout = 200;
+            this.accountsReceivablesSqlDataSource.ConnectionString = "Server=localhost;Database=DMA;Trusted_Connection=True;";
             this.accountsReceivablesSqlDataSource.Name = "accountsReceivablesSqlDataSource";
             this.accountsReceivablesSqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@StartDate", System.Data.DbType.DateTime, "= Parameters.StartDate.Value"));
             this.accountsReceivablesSqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@EndDate", System.Data.DbType.DateTime, "=Parameters.EndDate.Value"));
@@ -531,7 +534,8 @@ namespace BMM.Reports
             this.textBox54,
             this.textBox55});
             this.detail.Name = "detail";
-            this.detail.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.None;
+            this.detail.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
+            this.detail.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Point(1D);
             this.detail.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(8D);
             // 
             // textBox13
@@ -558,6 +562,7 @@ namespace BMM.Reports
             this.textBox15.Style.Padding.Right = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.textBox15.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.textBox15.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right;
+            this.textBox15.Style.Visible = true;
             this.textBox15.Value = "Comments:";
             // 
             // textBox17
@@ -571,6 +576,7 @@ namespace BMM.Reports
             this.textBox17.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.textBox17.Style.Padding.Right = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.textBox17.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Pixel(2D);
+            this.textBox17.Style.Visible = true;
             this.textBox17.Value = "=Fields.Comment";
             // 
             // textBox25
@@ -842,6 +848,7 @@ namespace BMM.Reports
             // 
             // accountsReceivablesPastDueDataSource
             // 
+            this.accountsReceivablesPastDueDataSource.CommandTimeout = 200;
             this.accountsReceivablesPastDueDataSource.ConnectionString = "BMMConnectionString";
             this.accountsReceivablesPastDueDataSource.Name = "accountsReceivablesPastDueDataSource";
             this.accountsReceivablesPastDueDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@StartDate", System.Data.DbType.DateTime, "=Parameters.StartDate.Value"));
@@ -858,6 +865,7 @@ namespace BMM.Reports
             this.textBox55.Name = "textBox55";
             this.textBox55.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.2D), Telerik.Reporting.Drawing.Unit.Inch(0.052D));
             this.textBox55.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
+            this.textBox55.Style.Visible = false;
             this.textBox55.Value = "";
             // 
             // AccountsReceivables_BMM

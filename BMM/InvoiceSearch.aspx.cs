@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Linq;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -151,14 +152,19 @@ namespace BMM
         #region Page_Load
         protected void Page_Load(object sender, EventArgs e)
         {
+
             Title = Company.Name + " - Invoice Search";
 
             if (!IsPostBack)
             {
                 rdpDateOfAccident.DateInput.Attributes.Add("autocomplete", "off");
                 rdpDateOfService.DateInput.Attributes.Add("autocomplete", "off");
+                rdpFromDate.DateInput.Attributes.Add("autocomplete", "off");
+                rdpToDate.DateInput.Attributes.Add("autocomplete", "off");
                 LoadComboBoxItems(rcbStatus, typeof(InvoiceClass.InvoiceStatusEnum));
                 rcbStatus.Items.Insert(0, new Telerik.Web.UI.RadComboBoxItem("All", "-2"));
+                LoadComboBoxItems(rcbInvoiceType, typeof(InvoiceClass.InvoiceTypeEnum));
+                //rcbInvoiceType.Items.Insert(0, new Telerik.Web.UI.RadComboBoxItem("Please Select", "-1"));
                 rcbStatus.Items.Add(new Telerik.Web.UI.RadComboBoxItem("Complete", "-1"));
 
                 if (!CurrentInvoicesPermission.AllowAdd)
@@ -166,8 +172,18 @@ namespace BMM
                     btnAddNewInvoice.Enabled = false;
                     btnAddNewInvoice.ToolTip = ToolTipTextCannotAddInvoice;
                 }
+                rdpFromDate.Enabled = false;
+                rdpToDate.Enabled = false;
+                rcbInvoiceType.Enabled = false;
+                chkSearchByDate.Checked = false;
+                Response.Cache.SetCacheability(System.Web.HttpCacheability.Private);
+                Response.Cache.SetExpires(DateTime.Now.AddMinutes(10));
+                Response.Cache.SetValidUntilExpires(true);
+                Response.Cache.SetSlidingExpiration(true);
+                Response.Cache.SetNoStore(); // ✅ no arguments
             }
         }
+       
         #endregion
 
         #region rcbSSN_ItemsRequested
@@ -205,110 +221,184 @@ namespace BMM
         #region btnSearch_Click
         protected void btnSearch_Click(object sender, EventArgs e)
         {
-            ClearResults();
-            // count fields
-            int fieldCount = 0;
-            if (!String.IsNullOrWhiteSpace(rcbSSN.Text)) fieldCount++;
-            if (!String.IsNullOrWhiteSpace(rcbName.Text)) fieldCount++;
-            if (!String.IsNullOrWhiteSpace(txtInvoiceNumber.Text)) fieldCount++;
-            if (rdpDateOfBirth.SelectedDate.HasValue) fieldCount++;
-            if (rdpDateOfAccident.SelectedDate.HasValue) fieldCount++;
-            if (rdpDateOfService.SelectedDate.HasValue) fieldCount++;
-            // if no fields are used
-            if (fieldCount == 0)
-            {
-                litError.Text = "Please enter search criteria in a field.";
-            }
-            // if more than one field is used
-            else if (fieldCount > 1)
-            {
-                // display error message
-                litError.Text = "Please enter search criteria in only one field.";
-            }
-            else if (!String.IsNullOrWhiteSpace(rcbSSN.Text))
-            {
-                // search by ssn
-                Patient patient = String.IsNullOrWhiteSpace(rcbSSN.SelectedValue) ? null : PatientClass.GetPatientByID(int.Parse(rcbSSN.SelectedValue), false, true);
-                if (patient == null)
-                {
-                    litError.Text = "SSN entered does not exist. Please try search again.";
-                }
-                else
-                {
-                    ShowResults(patient);
-                }
-            }
-            else if (!String.IsNullOrWhiteSpace(rcbName.Text))
-            {
-                Patient patient = String.IsNullOrWhiteSpace(rcbName.SelectedValue) ? null : PatientClass.GetPatientByID(int.Parse(rcbName.SelectedValue), false, true);
-                if (patient == null)
-                {
-                    litError.Text = "Patient name entered does not exist. Please try search again.";
-                }
-                else
-                {
-                    ShowResults(patient);
-                }
-            }
-            else if (!String.IsNullOrWhiteSpace(txtInvoiceNumber.Text))
-            {
-                Patient patient = PatientClass.GetPatientByInvoiceNumber(int.Parse(txtInvoiceNumber.Text), Company.ID, true);
-                if (patient == null)
-                {
-                    litError.Text = "Invoice number entered does not exist. Please try search again.";
-                }
-                else
-                {
-                    ShowResults(patient);
-                }
-            }
-            else if (rdpDateOfAccident.SelectedDate.HasValue)
-            {
-                List<Patient> patients = PatientClass.GetPatientsByInvoiceDateOfAccident(rdpDateOfAccident.SelectedDate.Value, Company.ID, true);
-                if (patients.Count == 0)
-                {
-                    litError.Text = "Accidents on date entered do not exist. Please try search again.";
-                }
-                else if (patients.Count == 1)
-                {
-                    ShowResults(patients[0]);
-                }
-                else
-                {
-                    ShowResults(patients);
-                }
-            }
-            else if (rdpDateOfBirth.SelectedDate.HasValue)
-            {
-                List<Patient> patients = PatientClass.GetPatientsByDateOfBirth(rdpDateOfBirth.SelectedDate.Value, Company.ID, true);
 
-                if (patients.Count == 0)
-                {
-                    litError.Text = "No patients found with the specified date of birth. Please try search again.";
-                }
-                else if (patients.Count == 1)
-                {
-                    ShowResults(patients[0]);
-                }
-                else
-                {
-                    ShowResults_DOB(patients);
-                }
-            }
-            else if (rdpDateOfService.SelectedDate.HasValue)
+            ClearResults();
+            int fieldCount = 0;
+            if (chkSearchByDate.Checked)
             {
-                List<Patient> patients = PatientClass.GetPatientsByFirstServiceDate(rdpDateOfService.SelectedDate.Value, Company.ID, true);
-                if (patients.Count == 0)
+                grdInvoices.MasterTableView.GetColumn("DateOfAccident").Visible = false;
+                grdInvoices.MasterTableView.GetColumn("PatientName").Visible = true;
+                grdInvoices.PageSize = 10;
+                int InvoiceType = 0;
+                if (int.TryParse(rcbInvoiceType.SelectedValue, out int selectedId))
                 {
-                    litError.Text = "Services on date entered do not exist. Please try search again.";
-                }
-                else if (patients.Count == 1)
-                {
-                    ShowResults(patients[0]);
+                    InvoiceType = selectedId;
                 }
                 else
                 {
-                    ShowResults_Service(patients);
+                    InvoiceType = 0;
+                }
+                if (rdpFromDate.SelectedDate.HasValue) fieldCount++;
+                if (rdpToDate.SelectedDate.HasValue) fieldCount++;
+                if (InvoiceType > 0) fieldCount++;
+                if (fieldCount == 0 || fieldCount < 3)
+                {
+                    litError.Text = "Please select search criteria in three fields (From Date, To Date, Type).";
+                }
+                else
+                {
+
+                        //rcbPatientsTR.Style["display"] = "table-row";
+                        //rcbInvoiceTypeTR.Style["display"] = "table-row";
+                        //ShowResults_BetweenInvoiceDateAndInvoiceType(patients);
+                        int currentPageIndex = grdInvoices.CurrentPageIndex;
+                        int pageSize = grdInvoices.PageSize;
+                        var result = PatientClass.GetInvoicesByDateRangeAndType(rdpFromDate.SelectedDate.Value, rdpToDate.SelectedDate.Value, InvoiceType, Company.ID, currentPageIndex * pageSize,pageSize);
+                    if (result.Invoices.Count == 0)
+                    {
+                        litError.Text = "No invoices found between these dates and type.";
+                        grdInvoices.DataSource = null;
+                        grdInvoices.DataBind();
+                    }
+                    else
+                    {
+                        foreach (var inv in result.Invoices)
+                        {
+                            var prop = inv.GetType().GetProperty("PatientName");
+                            if (prop != null && prop.CanWrite)
+                            {
+                                prop.SetValue(inv, inv.InvoicePatient.Patient.FirstName + " " + inv.InvoicePatient.Patient.LastName, null);
+                            }
+                        }
+                        Utility.GrandTotals = new Utility.InvoiceTotals
+                        {
+                            InvoiceTotal = result.Invoices.Sum(i => double.Parse(GetInvoiceAmount(i), NumberStyles.Currency)),
+                            CostOfGoodsSoldTotal = result.Invoices.Sum(i => double.Parse(GetCostOfGoodsSold(i), NumberStyles.Currency)),
+                            PPODiscountTotal = result.Invoices.Sum(i => double.Parse(GetPPODiscount(i), NumberStyles.Currency)),
+                            PrincipalTotal = result.Invoices.Sum(i => double.Parse(GetPrincipal(i), NumberStyles.Currency)),
+                            InterestTotal = result.Invoices.Sum(i => double.Parse(GetCumulativeServiceFee(i), NumberStyles.Currency)),
+                            BalanceTotal = result.Invoices.Sum(i => double.Parse(GetInvoiceBillAmount(i), NumberStyles.Currency))
+                        };
+                        litError.Text = "";
+                        divPatient.Visible = true; // hide patient info section
+                        divPatientinformation.Visible = false;
+                        divInvoicesGrid.Visible = true;
+                        divPatientsList.Visible = false;
+                        Utility.Invoices = result.Invoices;
+                        grdInvoices.VirtualItemCount = result.TotalCount;
+                        grdInvoices.DataSource = result.Invoices;
+                        grdInvoices.DataBind();
+                    }
+                    }
+            }
+            else
+            {
+                grdInvoices.MasterTableView.GetColumn("PatientName").Visible = false;
+                grdInvoices.MasterTableView.GetColumn("DateOfAccident").Visible = true;
+                grdInvoices.PageSize = 20;
+                // count fields
+                if (!String.IsNullOrWhiteSpace(rcbSSN.Text)) fieldCount++;
+                if (!String.IsNullOrWhiteSpace(rcbName.Text)) fieldCount++;
+                if (!String.IsNullOrWhiteSpace(txtInvoiceNumber.Text)) fieldCount++;
+                if (rdpDateOfBirth.SelectedDate.HasValue) fieldCount++;
+                if (rdpDateOfAccident.SelectedDate.HasValue) fieldCount++;
+                if (rdpDateOfService.SelectedDate.HasValue) fieldCount++;
+                // if no fields are used
+                if (fieldCount == 0)
+                {
+                    litError.Text = "Please enter search criteria in a field.";
+                }
+                // if more than one field is used
+                else if (fieldCount > 1)
+                {
+                    // display error message
+                    litError.Text = "Please enter search criteria in only one field.";
+                }
+                else if (!String.IsNullOrWhiteSpace(rcbSSN.Text))
+                {
+                    // search by ssn
+                    Patient patient = String.IsNullOrWhiteSpace(rcbSSN.SelectedValue) ? null : PatientClass.GetPatientByID(int.Parse(rcbSSN.SelectedValue), false, true);
+                    if (patient == null)
+                    {
+                        litError.Text = "SSN entered does not exist. Please try search again.";
+                    }
+                    else
+                    {
+                        ShowResults(patient);
+                    }
+                }
+                else if (!String.IsNullOrWhiteSpace(rcbName.Text))
+                {
+                    Patient patient = String.IsNullOrWhiteSpace(rcbName.SelectedValue) ? null : PatientClass.GetPatientByID(int.Parse(rcbName.SelectedValue), false, true);
+                    if (patient == null)
+                    {
+                        litError.Text = "Patient name entered does not exist. Please try search again.";
+                    }
+                    else
+                    {
+                        ShowResults(patient);
+                    }
+                }
+                else if (!String.IsNullOrWhiteSpace(txtInvoiceNumber.Text))
+                {
+                    Patient patient = PatientClass.GetPatientByInvoiceNumber(int.Parse(txtInvoiceNumber.Text), Company.ID, true);
+                    if (patient == null)
+                    {
+                        litError.Text = "Invoice number entered does not exist. Please try search again.";
+                    }
+                    else
+                    {
+                        ShowResults(patient);
+                    }
+                }
+                else if (rdpDateOfAccident.SelectedDate.HasValue)
+                {
+                    List<Patient> patients = PatientClass.GetPatientsByInvoiceDateOfAccident(rdpDateOfAccident.SelectedDate.Value, Company.ID, true);
+                    if (patients.Count == 0)
+                    {
+                        litError.Text = "Accidents on date entered do not exist. Please try search again.";
+                    }
+                    else if (patients.Count == 1)
+                    {
+                        ShowResults(patients[0]);
+                    }
+                    else
+                    {
+                        ShowResults(patients);
+                    }
+                }
+                else if (rdpDateOfBirth.SelectedDate.HasValue)
+                {
+                    List<Patient> patients = PatientClass.GetPatientsByDateOfBirth(rdpDateOfBirth.SelectedDate.Value, Company.ID, true);
+
+                    if (patients.Count == 0)
+                    {
+                        litError.Text = "No patients found with the specified date of birth. Please try search again.";
+                    }
+                    else if (patients.Count == 1)
+                    {
+                        ShowResults(patients[0]);
+                    }
+                    else
+                    {
+                        ShowResults_DOB(patients);
+                    }
+                }
+                else if (rdpDateOfService.SelectedDate.HasValue)
+                {
+                    List<Patient> patients = PatientClass.GetPatientsByFirstServiceDate(rdpDateOfService.SelectedDate.Value, Company.ID, true);
+                    if (patients.Count == 0)
+                    {
+                        litError.Text = "Services on date entered do not exist. Please try search again.";
+                    }
+                    else if (patients.Count == 1)
+                    {
+                        ShowResults(patients[0]);
+                    }
+                    else
+                    {
+                        ShowResults_Service(patients);
+                    }
                 }
             }
         }
@@ -332,6 +422,24 @@ namespace BMM
             }
         }
         #endregion
+        #region rcbPatients
+        protected void rcbPatients_SelectedIndexChanged(object sender, RadComboBoxSelectedIndexChangedEventArgs e)
+        {
+            
+            if (!string.IsNullOrEmpty(rcbPatients.SelectedValue))
+            {
+                string patientID = rcbPatients.SelectedValue;
+
+                Patient patient = PatientClass.GetPatientByID(int.Parse(patientID.ToString()), false, true);
+                if (patient != null)
+                {
+                    ClearResults();
+                    ShowResults(patient);
+                }
+            }
+        }
+      
+        #endregion
 
         #region rcbStatus_SelectedIndexChanged
         protected void rcbStatus_SelectedIndexChanged(object sender, Telerik.Web.UI.RadComboBoxSelectedIndexChangedEventArgs eventArgs)
@@ -342,43 +450,223 @@ namespace BMM
         #endregion
 
         #region grdInvoices_OnNeedDataSource
+
         protected void grdInvoices_OnNeedDataSource(object source, Telerik.Web.UI.GridNeedDataSourceEventArgs e)
-        {
-            Patient patient = SelectedPatient;
-            if (patient != null)
+       {
+            List<Invoice> invoices = new List<Invoice>();
+
+            try
             {
-                List<Invoice> invoices;
                 int status = int.Parse(rcbStatus.SelectedValue);
-                if (status == -2)
+                int invoiceTypeID = string.IsNullOrEmpty(rcbInvoiceType.SelectedValue) ? 0 : int.Parse(rcbInvoiceType.SelectedValue);
+
+                if (chkSearchByDate.Checked)
                 {
-                    invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
-                                where i.Active
-                                select i).ToList();
+                    using (DataModelDataContext db = new DataModelDataContext())
+                    {
+                        var dlo = new DataLoadOptions();
+                        dlo.LoadWith<Invoice>(i => i.InvoiceAttorney);
+                        dlo.LoadWith<Invoice>(i => i.InvoicePatient);
+                        dlo.LoadWith<InvoicePatient>(p => p.Patient);
+                        db.LoadOptions = dlo;
+
+                      
+                        var query =
+                        from i in db.Invoices
+                        where i.CompanyID == Company.ID
+                        && i.Active
+                        && i.InvoicePatient.Active
+                        && i.InvoicePatient.Patient.Active
+                        select i;
+
+                        // Apply invoice type filter early
+                        if (invoiceTypeID != 0)
+                            query = query.Where(i => i.InvoiceTypeID == invoiceTypeID);
+
+                        // Date range filter (based on first service date, not DateAdded)
+                        if (rdpFromDate.SelectedDate.HasValue && rdpToDate.SelectedDate.HasValue)
+                        {
+                            var fromDate = rdpFromDate.SelectedDate.Value.Date;
+                            var toDate = rdpToDate.SelectedDate.Value.Date.AddDays(1);
+
+                            if (invoiceTypeID == (int)BMM_BAL.InvoiceClass.InvoiceTypeEnum.Testing)
+                            {
+                                query =
+                                    from i in query
+                                    let serviceDate = i.TestInvoice.TestInvoice_Tests
+                                                        .Where(t => t.Active)
+                                                        .Min(t => (DateTime?)t.TestDate)
+                                    where serviceDate >= fromDate && serviceDate < toDate
+                                    select i;
+                            }
+                            else if (invoiceTypeID == (int)BMM_BAL.InvoiceClass.InvoiceTypeEnum.Surgery) // replace with your enum value
+                            {
+                                query =
+                                    from i in query
+                                    let serviceDate = (
+                                        from s in i.SurgeryInvoice.SurgeryInvoice_Surgeries
+                                        from sd in db.SurgeryInvoice_SurgeryDates
+                                        where sd.SurgeryInvoice_SurgeryID == s.ID && sd.Active
+                                        select (DateTime?)sd.ScheduledDate
+                                    ).Min()
+                                    where serviceDate >= fromDate && serviceDate < toDate
+                                    select i;
+                            }
+                            // else: if you add more types in the future, handle them here
+                        }
+
+                        // Status filter
+                        if (status == -1) // open
+                            query = query.Where(i => i.InvoiceStatusTypeID == (int)InvoiceClass.InvoiceStatusEnum.Open && i.isComplete);
+                        else if (status != -2) // -2 = all
+                            query = query.Where(i => i.InvoiceStatusTypeID == status);
+
+                        foreach (var inv in query)
+                        {
+                            var prop = inv.GetType().GetProperty("PatientName");
+                            if (prop != null && prop.CanWrite)
+                            {
+                                prop.SetValue(inv, inv.InvoicePatient.Patient.FirstName + " " + inv.InvoicePatient.Patient.LastName, null);
+                            }
+                        }
+                        // Paging
+                        var allInvoices = query.ToList();   // <-- full set (all pages)
+
+                        // Compute totals using your existing helpers
+                        Utility.GrandTotals = new Utility.InvoiceTotals
+                        {
+                            InvoiceTotal = allInvoices.Sum(i => double.Parse(GetInvoiceAmount(i), NumberStyles.Currency)),
+                            CostOfGoodsSoldTotal = allInvoices.Sum(i => double.Parse(GetCostOfGoodsSold(i), NumberStyles.Currency)),
+                            PPODiscountTotal = allInvoices.Sum(i => double.Parse(GetPPODiscount(i), NumberStyles.Currency)),
+                            PrincipalTotal = allInvoices.Sum(i => double.Parse(GetPrincipal(i), NumberStyles.Currency)),
+                            InterestTotal = allInvoices.Sum(i => double.Parse(GetCumulativeServiceFee(i), NumberStyles.Currency)),
+                            BalanceTotal = allInvoices.Sum(i => double.Parse(GetInvoiceBillAmount(i), NumberStyles.Currency))
+                        };
+
+                        int totalCount = allInvoices.Select(i => i.ID).Count();
+                        grdInvoices.VirtualItemCount = totalCount;
+
+                        
+
+                        int currentPageIndex = grdInvoices.CurrentPageIndex;
+                        int pageSize = grdInvoices.PageSize;
+                        invoices = allInvoices
+                            .OrderBy(i => i.ID) // required before Skip/Take
+                            .Skip(currentPageIndex * pageSize)
+                            .Take(pageSize)
+                            .ToList();
+                        grdInvoices.DataSource = invoices;
+
+
+                    }
                 }
-                else if (status == -1)
+
+                else if (SelectedPatient != null)
                 {
-                    invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
-                                where i.InvoiceStatusTypeID == (int)InvoiceClass.InvoiceStatusEnum.Open
-                                  && i.isComplete
-                                  && i.Active
-                                select i).ToList();
-                }
-                else
-                {
-                    invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
-                                where i.InvoiceStatusTypeID == status
-                                  && i.Active
-                                select i).ToList();
+                    // ---------------- PATIENT MODE (one patient only) ----------------
+                    var query = InvoiceClass.SearchInvoices_ByPatientID(SelectedPatient.ID, true)
+                                            .Where(i => i.Active);
+
+                    if (invoiceTypeID != 0)
+                        query = query.Where(i => i.InvoiceTypeID == invoiceTypeID);
+
+                    if (status == -1)
+                        query = query.Where(i => i.InvoiceStatusTypeID == (int)InvoiceClass.InvoiceStatusEnum.Open && i.isComplete);
+                    else if (status != -2)
+                        query = query.Where(i => i.InvoiceStatusTypeID == status);
+
+                    //invoices = query.ToList();
+                    var allInvoices = query.ToList();   // <-- full set (all pages)
+
+                    // Compute totals using your existing helpers
+                    Utility.GrandTotals = new Utility.InvoiceTotals
+                    {
+                        InvoiceTotal = allInvoices.Sum(i => double.Parse(GetInvoiceAmount(i), NumberStyles.Currency)),
+                        CostOfGoodsSoldTotal = allInvoices.Sum(i => double.Parse(GetCostOfGoodsSold(i), NumberStyles.Currency)),
+                        PPODiscountTotal = allInvoices.Sum(i => double.Parse(GetPPODiscount(i), NumberStyles.Currency)),
+                        PrincipalTotal = allInvoices.Sum(i => double.Parse(GetPrincipal(i), NumberStyles.Currency)),
+                        InterestTotal = allInvoices.Sum(i => double.Parse(GetCumulativeServiceFee(i), NumberStyles.Currency)),
+                        BalanceTotal = allInvoices.Sum(i => double.Parse(GetInvoiceBillAmount(i), NumberStyles.Currency))
+                    };
+                    int totalCount = allInvoices.Select(i => i.ID).Count();
+                    grdInvoices.VirtualItemCount = totalCount;
+
+                    int currentPageIndex = grdInvoices.CurrentPageIndex;
+                    int pageSize = grdInvoices.PageSize;
+                    invoices = allInvoices
+                        .OrderBy(i => i.ID) // required before Skip/Take
+                        .Skip(currentPageIndex * pageSize)
+                        .Take(pageSize)
+                        .ToList();
+                    foreach (var inv in invoices)
+                    {
+                        var prop = inv.GetType().GetProperty("PatientName");
+                        if (prop != null && prop.CanWrite)
+                        {
+                            prop.SetValue(inv, SelectedPatient.FirstName + " " + SelectedPatient.LastName, null);
+                        }
+                    }
                 }
 
                 grdInvoices.DataSource = invoices;
-                Utility.Invoices = invoices;
-
-                //litInvoicesSubTotal.Text = (from i in invoices
-                //                            select GetInvoiceAmount(i.ID) ?? 0m).Sum().ToString("c");
-
-                //tblInvoicesSubTotal.Visible = invoices.Count > 0;
+                Utility.Invoices = invoices; // for your footer totals
             }
+            catch (Exception ex)
+            {
+                litError.Text = "Error loading invoices: " + ex.Message;
+            }
+
+
+
+
+            //Patient patient = SelectedPatient;
+            //if (patient != null)
+            //{
+            //    List<Invoice> invoices;
+            //    int status = int.Parse(rcbStatus.SelectedValue);
+            //    int invoiceTypeID = int.Parse(rcbInvoiceType.SelectedValue);
+            //    bool chkSearchByDateEnabled = chkSearchByDate.Checked;
+            //    if (chkSearchByDateEnabled)
+            //    {
+            //        invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
+            //                    where i.InvoiceTypeID == invoiceTypeID
+            //                     && i.Active
+            //                    select i).ToList();
+            //    }
+            //    else
+            //    {
+            //        if (status == -2)
+            //        {
+            //            invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
+            //                        where i.Active
+            //                        select i).ToList();
+            //        }
+            //        else if (status == -1)
+            //        {
+            //            invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
+            //                        where i.InvoiceStatusTypeID == (int)InvoiceClass.InvoiceStatusEnum.Open
+            //                          && i.isComplete
+            //                          && i.Active
+            //                        select i).ToList();
+            //        }
+            //        else
+            //        {
+            //            invoices = (from i in InvoiceClass.SearchInvoices_ByPatientID(patient.ID, true)
+            //                        where i.InvoiceStatusTypeID == status
+            //                          && i.Active
+            //                        select i).ToList();
+            //        }
+            //    }
+
+
+            //    grdInvoices.DataSource = invoices;
+            //    Utility.Invoices = invoices;
+
+            //    //litInvoicesSubTotal.Text = (from i in invoices
+            //    //                            select GetInvoiceAmount(i.ID) ?? 0m).Sum().ToString("c");
+
+            //    //tblInvoicesSubTotal.Visible = invoices.Count > 0;
+            //}
         }
         #endregion
 
@@ -418,6 +706,17 @@ namespace BMM
             rptPatients.DataBind();
         }
         #endregion
+        #region ShowResults_BetweenInvoiceDateAndInvoiceType(List<Patient>)
+        private void ShowResults_BetweenInvoiceDateAndInvoiceType(List<Patient> patients)
+        {
+            rcbPatients.DataSource = (from p in patients
+                                      orderby p.LastName ascending, p.FirstName ascending, p.SSN ascending
+                                      select new { DisplayName = p.LastName + ", " + p.FirstName + (String.IsNullOrEmpty(p.SSN) ? String.Empty : " - " + p.SSN.Substring(p.SSN.Length - 4)), ID = p.ID });
+            rcbPatients.DataTextField = "DisplayName"; 
+            rcbPatients.DataValueField = "ID";
+            rcbPatients.DataBind();
+        }
+        #endregion
 
         #region ShowResults_DOB
         private void ShowResults_DOB(List<Patient> patients)
@@ -435,6 +734,8 @@ namespace BMM
         private void ShowResults(Patient patient)
         {
             divPatient.Visible = true;
+            divPatientinformation.Visible = true;
+            divInvoicesGrid.Visible = true;
             txtPatientId.Text = patient.ID.ToString();
             litPatientName.Text = patient.FirstName + " " + patient.LastName;
             litSSN.Text = String.IsNullOrEmpty(patient.SSN) ? "N/A" : Classes.Utility.FormatSSN(patient.SSN);
@@ -442,9 +743,8 @@ namespace BMM
             litAddress.Text = patient.Street1 + "<br/>" + (String.IsNullOrWhiteSpace(patient.Street2) ? String.Empty : patient.Street2 + "<br/>") + patient.City + ", " + patient.State.Abbreviation + " " + patient.ZipCode;
             litWorkPhone.Text = String.IsNullOrEmpty(patient.WorkPhone) ? "N/A" : patient.WorkPhone;
             litDateOfBirth.Text = patient.DateOfBirth.ToShortDateString();
-
             SelectedPatient = patient;
-
+            divPatientinformation.Attributes["data-patientid"] = patient.ID.ToString();
             rcbStatus.SelectedIndex = 0;
             grdInvoices.CurrentPageIndex = 0;
             grdInvoices.Rebind();
@@ -495,6 +795,7 @@ namespace BMM
 
         }
         #endregion
+
 
         #region GetFirstServiceDate
         public string GetFirstServiceDate(Invoice invoice)
@@ -619,25 +920,43 @@ namespace BMM
 
         protected void grdInvoices_DataBound(object sender, EventArgs e)
         {
-            foreach (var dataItem in Utility.Invoices)
-            {
-                InvoiceTotal += double.Parse(GetInvoiceAmount(dataItem), NumberStyles.Currency);
-                CostOfGoodsSoldTotal += double.Parse(GetCostOfGoodsSold(dataItem), NumberStyles.Currency);
-                PPODiscountTotal += double.Parse(GetPPODiscount(dataItem), NumberStyles.Currency);
-                PrincipalTotal += double.Parse(GetPrincipal(dataItem), NumberStyles.Currency);
-                InterestTotal += double.Parse(GetCumulativeServiceFee(dataItem), NumberStyles.Currency);
-                BalanceTotal += double.Parse(GetInvoiceBillAmount(dataItem), NumberStyles.Currency);
-            }
+            //foreach (var dataItem in Utility.Invoices)
+            //{
+            //    InvoiceTotal += double.Parse(GetInvoiceAmount(dataItem), NumberStyles.Currency);
+            //    CostOfGoodsSoldTotal += double.Parse(GetCostOfGoodsSold(dataItem), NumberStyles.Currency);
+            //    PPODiscountTotal += double.Parse(GetPPODiscount(dataItem), NumberStyles.Currency);
+            //    PrincipalTotal += double.Parse(GetPrincipal(dataItem), NumberStyles.Currency);
+            //    InterestTotal += double.Parse(GetCumulativeServiceFee(dataItem), NumberStyles.Currency);
+            //    BalanceTotal += double.Parse(GetInvoiceBillAmount(dataItem), NumberStyles.Currency);
+            //}
+
+            //GridFooterItem footer = (GridFooterItem)grdInvoices.MasterTableView.GetItems(GridItemType.Footer)[0];
+            //(footer["InvoiceAmount"].FindControl("litInvoiceTotal") as Literal).Text = InvoiceTotal.ToString("c");
+            //(footer["CostOfGoodsSold"].FindControl("litCostOfGoodsSoldTotal") as Literal).Text = CostOfGoodsSoldTotal.ToString("c");
+            //(footer["PPODiscount"].FindControl("litPPODiscountTotal") as Literal).Text = PPODiscountTotal.ToString("c");
+            //(footer["Principal"].FindControl("litPrincipalTotal") as Literal).Text = PrincipalTotal.ToString("c");
+            //(footer["Interest"].FindControl("litInterestTotal") as Literal).Text = InterestTotal.ToString("c");
+            //(footer["Balance"].FindControl("litBalanceTotal") as Literal).Text = BalanceTotal.ToString("c");
+            var totals = Utility.GrandTotals;
+            if (totals == null) return;
 
             GridFooterItem footer = (GridFooterItem)grdInvoices.MasterTableView.GetItems(GridItemType.Footer)[0];
-            (footer["InvoiceAmount"].FindControl("litInvoiceTotal") as Literal).Text = InvoiceTotal.ToString("c");
-            (footer["CostOfGoodsSold"].FindControl("litCostOfGoodsSoldTotal") as Literal).Text = CostOfGoodsSoldTotal.ToString("c");
-            (footer["PPODiscount"].FindControl("litPPODiscountTotal") as Literal).Text = PPODiscountTotal.ToString("c");
-            (footer["Principal"].FindControl("litPrincipalTotal") as Literal).Text = PrincipalTotal.ToString("c");
-            (footer["Interest"].FindControl("litInterestTotal") as Literal).Text = InterestTotal.ToString("c");
-            (footer["Balance"].FindControl("litBalanceTotal") as Literal).Text = BalanceTotal.ToString("c");
-        }
 
+            SetFooterText(footer, "InvoiceAmount", "litInvoiceTotal", totals.InvoiceTotal);
+            SetFooterText(footer, "CostOfGoodsSold", "litCostOfGoodsSoldTotal", totals.CostOfGoodsSoldTotal);
+            SetFooterText(footer, "PPODiscount", "litPPODiscountTotal", totals.PPODiscountTotal);
+            SetFooterText(footer, "Principal", "litPrincipalTotal", totals.PrincipalTotal);
+            SetFooterText(footer, "Interest", "litInterestTotal", totals.InterestTotal);
+            SetFooterText(footer, "Balance", "litBalanceTotal", totals.BalanceTotal);
+        }
+        private void SetFooterText(GridFooterItem footer, string columnName, string controlId, double value)
+        {
+            var lit = footer[columnName].FindControl(controlId) as Literal;
+            if (lit != null)
+            {
+                lit.Text = value.ToString("c");
+            }
+        }
         protected void btnPrintWorksheet_Click(object sender, EventArgs e)
         {
             List<byte[]> worksheets = new List<byte[]>();
@@ -1544,6 +1863,50 @@ namespace BMM
         {
             Test test = TestClass.GetTestByID(tit_c.TestID);
             return test == null ? "N/A" : test.Name;
+        }
+        protected void rbSearchByDate_CheckedChanged(object sender, EventArgs e)
+        {
+            ClearResults();
+            bool enableFields = chkSearchByDate.Checked;
+            if (!enableFields)
+            {
+                rdpFromDate.Clear();
+                rdpToDate.Clear();
+                rcbInvoiceType.ClearSelection();
+                //rcbInvoiceType.ClearSelection();
+                //rcbPatients.ClearSelection();
+                //rcbPatients.Items.Clear();
+                //rcbPatientsTR.Style["display"] = "none";
+                //rcbInvoiceTypeTR.Style["display"] = "none";
+            }
+            else
+            {
+                rcbInvoiceType.SelectedValue = "2";
+            }
+            btnSearchByAttorney.Visible = !enableFields;
+            //btnSearch.Visible = !enableFields;
+            //btnSearchByAttorney.Visible = !enableFields;
+            rdpFromDate.Enabled = enableFields;
+            rdpToDate.Enabled = enableFields;
+            rcbInvoiceType.Enabled = enableFields;
+            
+        }
+
+        protected void rcbInvoiceType_SelectedIndexChanged(object sender, RadComboBoxSelectedIndexChangedEventArgs e)
+        {
+            //if (!string.IsNullOrEmpty(rcbInvoiceType.SelectedValue) && int.Parse(rcbInvoiceType.SelectedValue) > 0)
+            //{
+            //    btnSearch_Click(btnSearch, EventArgs.Empty);
+            //}
+        }
+
+        protected void rdpToDate_SelectedDateChanged(object sender, Telerik.Web.UI.Calendar.SelectedDateChangedEventArgs e)
+        {
+            //rcbPatients.ClearSelection();
+            //rcbPatients.SelectedIndex = -1;
+            //rcbPatients.SelectedValue = string.Empty;
+            //rcbInvoiceType.SelectedValue = "2";
+            //rcbInvoiceType_SelectedIndexChanged(rcbInvoiceType, null);
         }
     }
 }

@@ -162,7 +162,7 @@ namespace BMM_Reports
             // textBox1
             // 
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7825886607170105D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.79D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox1.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox1.Style.Font.Bold = true;
             this.textBox1.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -174,13 +174,13 @@ namespace BMM_Reports
             // textBox3
             // 
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.37082648277282715D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.374D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox3.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             // 
             // textBox5
             // 
             this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox5.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox5.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox5.Style.Font.Bold = true;
             this.textBox5.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -192,7 +192,7 @@ namespace BMM_Reports
             // textBox7
             // 
             this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox7.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox7.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox7.Style.Font.Bold = true;
             this.textBox7.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -205,7 +205,7 @@ namespace BMM_Reports
             // textBox12
             // 
             this.textBox12.Name = "textBox12";
-            this.textBox12.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox12.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox12.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox12.Style.Font.Bold = true;
             this.textBox12.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -218,7 +218,7 @@ namespace BMM_Reports
             // textBox15
             // 
             this.textBox15.Name = "textBox15";
-            this.textBox15.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox15.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox15.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox15.Style.Font.Bold = true;
             this.textBox15.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -231,7 +231,7 @@ namespace BMM_Reports
             // textBox18
             // 
             this.textBox18.Name = "textBox18";
-            this.textBox18.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox18.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox18.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox18.Style.Font.Bold = true;
             this.textBox18.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -244,7 +244,7 @@ namespace BMM_Reports
             // textBox21
             // 
             this.textBox21.Name = "textBox21";
-            this.textBox21.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox21.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox21.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox21.Style.Font.Bold = true;
             this.textBox21.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -257,7 +257,7 @@ namespace BMM_Reports
             // textBox24
             // 
             this.textBox24.Name = "textBox24";
-            this.textBox24.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox24.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox24.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox24.Style.Font.Bold = true;
             this.textBox24.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -270,7 +270,7 @@ namespace BMM_Reports
             // textBox27
             // 
             this.textBox27.Name = "textBox27";
-            this.textBox27.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox27.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox27.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox27.Style.Font.Bold = true;
             this.textBox27.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -283,7 +283,7 @@ namespace BMM_Reports
             // textBox30
             // 
             this.textBox30.Name = "textBox30";
-            this.textBox30.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox30.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox30.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox30.Style.Font.Bold = true;
             this.textBox30.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -296,7 +296,7 @@ namespace BMM_Reports
             // textBox33
             // 
             this.textBox33.Name = "textBox33";
-            this.textBox33.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox33.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox33.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox33.Style.Font.Bold = true;
             this.textBox33.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -309,7 +309,7 @@ namespace BMM_Reports
             // textBox36
             // 
             this.textBox36.Name = "textBox36";
-            this.textBox36.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox36.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox36.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox36.Style.Font.Bold = true;
             this.textBox36.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -322,7 +322,7 @@ namespace BMM_Reports
             // textBox39
             // 
             this.textBox39.Name = "textBox39";
-            this.textBox39.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox39.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox39.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox39.Style.Font.Bold = true;
             this.textBox39.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -335,7 +335,7 @@ namespace BMM_Reports
             // textBox42
             // 
             this.textBox42.Name = "textBox42";
-            this.textBox42.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox42.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox42.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox42.Style.Color = System.Drawing.Color.Red;
             this.textBox42.Style.Font.Bold = true;
@@ -349,7 +349,7 @@ namespace BMM_Reports
             // textBox45
             // 
             this.textBox45.Name = "textBox45";
-            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox45.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox45.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox45.Style.Color = System.Drawing.Color.Red;
             this.textBox45.Style.Font.Bold = true;
@@ -363,7 +363,7 @@ namespace BMM_Reports
             // textBox48
             // 
             this.textBox48.Name = "textBox48";
-            this.textBox48.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox48.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox48.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox48.Style.Color = System.Drawing.Color.Red;
             this.textBox48.Style.Font.Bold = true;
@@ -377,7 +377,7 @@ namespace BMM_Reports
             // textBox51
             // 
             this.textBox51.Name = "textBox51";
-            this.textBox51.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.24000000953674316D));
+            this.textBox51.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.24D));
             this.textBox51.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox51.Style.Color = System.Drawing.Color.Red;
             this.textBox51.Style.Font.Bold = true;
@@ -391,8 +391,8 @@ namespace BMM_Reports
             // textBox60
             // 
             this.textBox60.Name = "textBox60";
-            this.textBox60.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.499961853027344D), Telerik.Reporting.Drawing.Unit.Inch(0.50000017881393433D));
-            this.textBox60.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Inch(0.11999999731779099D);
+            this.textBox60.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.492D), Telerik.Reporting.Drawing.Unit.Inch(0.5D));
+            this.textBox60.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Inch(0.12D);
             this.textBox60.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Inch(0D);
             this.textBox60.StyleName = "";
             this.textBox60.Value = "=\"End Date: \" +  Parameters.EndDate.Value.ToShortDateString()";
@@ -400,10 +400,10 @@ namespace BMM_Reports
             // textBox61
             // 
             this.textBox61.Name = "textBox61";
-            this.textBox61.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.499961853027344D), Telerik.Reporting.Drawing.Unit.Inch(0.44999989867210388D));
+            this.textBox61.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.492D), Telerik.Reporting.Drawing.Unit.Inch(0.45D));
             this.textBox61.Style.Font.Bold = true;
             this.textBox61.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
-            this.textBox61.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Inch(0.11999999731779099D);
+            this.textBox61.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Inch(0.12D);
             this.textBox61.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Inch(0D);
             this.textBox61.StyleName = "";
             this.textBox61.Value = "Percent Cash / Loss Collected by Days";
@@ -411,52 +411,52 @@ namespace BMM_Reports
             // textBox62
             // 
             this.textBox62.Name = "textBox62";
-            this.textBox62.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.499961853027344D), Telerik.Reporting.Drawing.Unit.Inch(0.34999996423721313D));
+            this.textBox62.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.492D), Telerik.Reporting.Drawing.Unit.Inch(0.35D));
             this.textBox62.Style.Font.Bold = true;
             this.textBox62.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
-            this.textBox62.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Inch(0.11999999731779099D);
+            this.textBox62.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Inch(0.12D);
             this.textBox62.StyleName = "";
             this.textBox62.Value = "= First(Fields.CompanyName)";
             // 
             // pageHeaderSection1
             // 
-            this.pageHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.20000000298023224D);
+            this.pageHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.2D);
             this.pageHeaderSection1.Name = "pageHeaderSection1";
             this.pageHeaderSection1.Style.Visible = false;
             // 
             // detail
             // 
-            this.detail.Height = Telerik.Reporting.Drawing.Unit.Inch(2.5000388622283936D);
+            this.detail.Height = Telerik.Reporting.Drawing.Unit.Inch(2.5D);
             this.detail.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.table1});
             this.detail.Name = "detail";
             // 
             // table1
             // 
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.79011070728302D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.37439075112342834D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.5834662914276123D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.5834662914276123D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.5834662914276123D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.5834662914276123D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.5834662914276123D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.5834662914276123D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.58346623182296753D)));
-            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.18999984860420227D)));
-            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.18999984860420227D)));
-            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.099999994039535522D)));
-            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.099999994039535522D)));
-            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.19000008702278137D)));
-            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.79D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.374D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Columns.Add(new Telerik.Reporting.TableBodyColumn(Telerik.Reporting.Drawing.Unit.Inch(0.583D)));
+            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.19D)));
+            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.19D)));
+            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.1D)));
+            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.1D)));
+            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.19D)));
+            this.table1.Body.Rows.Add(new Telerik.Reporting.TableBodyRow(Telerik.Reporting.Drawing.Unit.Inch(0.19D)));
             this.table1.Body.SetCellContent(0, 1, this.textBox4);
             this.table1.Body.SetCellContent(0, 2, this.textBox6);
             this.table1.Body.SetCellContent(1, 1, this.textBox8);
@@ -594,41 +594,44 @@ namespace BMM_Reports
             this.table1.ColumnGroups.Add(tableGroup1);
             this.table1.DataSource = this.PercentCashLossCollected_ByDays;
             this.table1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
+            this.textBox2,
             this.textBox4,
             this.textBox6,
+            this.textBox10,
+            this.textBox13,
+            this.textBox16,
+            this.textBox19,
+            this.textBox22,
+            this.textBox25,
+            this.textBox28,
+            this.textBox31,
+            this.textBox34,
+            this.textBox37,
+            this.textBox40,
+            this.textBox43,
+            this.textBox46,
+            this.textBox49,
+            this.textBox52,
             this.textBox8,
             this.textBox9,
-            this.textBox2,
-            this.textBox10,
             this.textBox11,
-            this.textBox13,
             this.textBox14,
-            this.textBox16,
             this.textBox17,
-            this.textBox19,
             this.textBox20,
-            this.textBox22,
             this.textBox23,
-            this.textBox25,
             this.textBox26,
-            this.textBox28,
             this.textBox29,
-            this.textBox31,
             this.textBox32,
-            this.textBox34,
             this.textBox35,
-            this.textBox37,
             this.textBox38,
-            this.textBox40,
             this.textBox41,
-            this.textBox43,
             this.textBox44,
-            this.textBox46,
             this.textBox47,
-            this.textBox49,
             this.textBox50,
-            this.textBox52,
             this.textBox53,
+            this.textBox54,
+            this.textBox59,
+            this.textBox72,
             this.textBox73,
             this.textBox74,
             this.textBox75,
@@ -663,9 +666,6 @@ namespace BMM_Reports
             this.textBox105,
             this.textBox106,
             this.textBox107,
-            this.textBox54,
-            this.textBox72,
-            this.textBox59,
             this.textBox62,
             this.textBox61,
             this.textBox60,
@@ -687,7 +687,7 @@ namespace BMM_Reports
             this.textBox45,
             this.textBox48,
             this.textBox51});
-            this.table1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0D), Telerik.Reporting.Drawing.Unit.Inch(3.9418537198798731E-05D));
+            this.table1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.table1.Name = "table1";
             tableGroup23.Name = "group";
             tableGroup24.Name = "group1";
@@ -715,12 +715,12 @@ namespace BMM_Reports
             this.table1.RowGroups.Add(tableGroup27);
             this.table1.RowGroups.Add(tableGroup29);
             this.table1.RowGroups.Add(tableGroup31);
-            this.table1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.499961853027344D), Telerik.Reporting.Drawing.Unit.Inch(2.4999997615814209D));
+            this.table1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.492D), Telerik.Reporting.Drawing.Unit.Inch(2.5D));
             // 
             // textBox4
             // 
             this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.37082648277282715D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.374D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox4.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox4.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox4.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -731,7 +731,7 @@ namespace BMM_Reports
             // 
             this.textBox6.Format = "{0:P2}";
             this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox6.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox6.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox6.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox6.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -743,7 +743,7 @@ namespace BMM_Reports
             // textBox8
             // 
             this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.37082648277282715D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox8.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.374D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox8.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox8.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox8.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -755,7 +755,7 @@ namespace BMM_Reports
             // 
             this.textBox9.Format = "{0:P2}";
             this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox9.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox9.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox9.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox9.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -767,7 +767,7 @@ namespace BMM_Reports
             // textBox2
             // 
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7825886607170105D), Telerik.Reporting.Drawing.Unit.Inch(0.37999972701072693D));
+            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.79D), Telerik.Reporting.Drawing.Unit.Inch(0.38D));
             this.textBox2.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox2.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox2.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -778,7 +778,7 @@ namespace BMM_Reports
             // 
             this.textBox10.Format = "{0:P2}";
             this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox10.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox10.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox10.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox10.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -792,7 +792,7 @@ namespace BMM_Reports
             // 
             this.textBox11.Format = "{0:P2}";
             this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox11.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox11.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox11.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox11.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -805,7 +805,7 @@ namespace BMM_Reports
             // 
             this.textBox13.Format = "{0:P2}";
             this.textBox13.Name = "textBox13";
-            this.textBox13.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox13.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox13.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox13.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox13.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -819,7 +819,7 @@ namespace BMM_Reports
             // 
             this.textBox14.Format = "{0:P2}";
             this.textBox14.Name = "textBox14";
-            this.textBox14.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox14.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox14.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox14.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox14.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -832,7 +832,7 @@ namespace BMM_Reports
             // 
             this.textBox16.Format = "{0:P2}";
             this.textBox16.Name = "textBox16";
-            this.textBox16.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox16.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox16.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox16.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox16.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -846,7 +846,7 @@ namespace BMM_Reports
             // 
             this.textBox17.Format = "{0:P2}";
             this.textBox17.Name = "textBox17";
-            this.textBox17.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox17.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox17.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox17.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox17.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -859,7 +859,7 @@ namespace BMM_Reports
             // 
             this.textBox19.Format = "{0:P2}";
             this.textBox19.Name = "textBox19";
-            this.textBox19.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox19.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox19.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox19.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox19.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -873,7 +873,7 @@ namespace BMM_Reports
             // 
             this.textBox20.Format = "{0:P2}";
             this.textBox20.Name = "textBox20";
-            this.textBox20.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox20.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox20.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox20.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox20.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -886,7 +886,7 @@ namespace BMM_Reports
             // 
             this.textBox22.Format = "{0:P2}";
             this.textBox22.Name = "textBox22";
-            this.textBox22.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox22.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox22.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox22.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox22.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -900,7 +900,7 @@ namespace BMM_Reports
             // 
             this.textBox23.Format = "{0:P2}";
             this.textBox23.Name = "textBox23";
-            this.textBox23.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox23.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox23.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox23.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox23.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -913,7 +913,7 @@ namespace BMM_Reports
             // 
             this.textBox25.Format = "{0:P2}";
             this.textBox25.Name = "textBox25";
-            this.textBox25.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox25.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox25.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox25.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox25.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -927,7 +927,7 @@ namespace BMM_Reports
             // 
             this.textBox26.Format = "{0:P2}";
             this.textBox26.Name = "textBox26";
-            this.textBox26.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox26.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox26.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox26.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox26.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -940,7 +940,7 @@ namespace BMM_Reports
             // 
             this.textBox28.Format = "{0:P2}";
             this.textBox28.Name = "textBox28";
-            this.textBox28.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox28.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox28.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox28.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox28.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -954,7 +954,7 @@ namespace BMM_Reports
             // 
             this.textBox29.Format = "{0:P2}";
             this.textBox29.Name = "textBox29";
-            this.textBox29.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox29.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox29.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox29.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox29.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -967,7 +967,7 @@ namespace BMM_Reports
             // 
             this.textBox31.Format = "{0:P2}";
             this.textBox31.Name = "textBox31";
-            this.textBox31.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox31.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox31.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox31.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox31.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -981,7 +981,7 @@ namespace BMM_Reports
             // 
             this.textBox32.Format = "{0:P2}";
             this.textBox32.Name = "textBox32";
-            this.textBox32.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox32.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox32.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox32.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox32.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -994,7 +994,7 @@ namespace BMM_Reports
             // 
             this.textBox34.Format = "{0:P2}";
             this.textBox34.Name = "textBox34";
-            this.textBox34.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox34.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox34.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox34.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox34.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1008,7 +1008,7 @@ namespace BMM_Reports
             // 
             this.textBox35.Format = "{0:P2}";
             this.textBox35.Name = "textBox35";
-            this.textBox35.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox35.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox35.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox35.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox35.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1021,7 +1021,7 @@ namespace BMM_Reports
             // 
             this.textBox37.Format = "{0:P2}";
             this.textBox37.Name = "textBox37";
-            this.textBox37.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox37.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox37.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox37.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox37.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1035,7 +1035,7 @@ namespace BMM_Reports
             // 
             this.textBox38.Format = "{0:P2}";
             this.textBox38.Name = "textBox38";
-            this.textBox38.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox38.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox38.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox38.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox38.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1048,7 +1048,7 @@ namespace BMM_Reports
             // 
             this.textBox40.Format = "{0:P2}";
             this.textBox40.Name = "textBox40";
-            this.textBox40.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox40.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox40.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox40.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox40.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1062,7 +1062,7 @@ namespace BMM_Reports
             // 
             this.textBox41.Format = "{0:P2}";
             this.textBox41.Name = "textBox41";
-            this.textBox41.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox41.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox41.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox41.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox41.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1075,7 +1075,7 @@ namespace BMM_Reports
             // 
             this.textBox43.Format = "{0:P2}";
             this.textBox43.Name = "textBox43";
-            this.textBox43.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox43.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox43.Style.Color = System.Drawing.Color.Red;
             this.textBox43.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox43.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1090,7 +1090,7 @@ namespace BMM_Reports
             // 
             this.textBox44.Format = "{0:P2}";
             this.textBox44.Name = "textBox44";
-            this.textBox44.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox44.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox44.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox44.Style.Color = System.Drawing.Color.Red;
             this.textBox44.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -1104,7 +1104,7 @@ namespace BMM_Reports
             // 
             this.textBox46.Format = "{0:P2}";
             this.textBox46.Name = "textBox46";
-            this.textBox46.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox46.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox46.Style.Color = System.Drawing.Color.Red;
             this.textBox46.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox46.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1119,7 +1119,7 @@ namespace BMM_Reports
             // 
             this.textBox47.Format = "{0:P2}";
             this.textBox47.Name = "textBox47";
-            this.textBox47.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox47.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox47.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox47.Style.Color = System.Drawing.Color.Red;
             this.textBox47.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -1133,7 +1133,7 @@ namespace BMM_Reports
             // 
             this.textBox49.Format = "{0:P2}";
             this.textBox49.Name = "textBox49";
-            this.textBox49.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox49.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox49.Style.Color = System.Drawing.Color.Red;
             this.textBox49.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox49.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1148,7 +1148,7 @@ namespace BMM_Reports
             // 
             this.textBox50.Format = "{0:P2}";
             this.textBox50.Name = "textBox50";
-            this.textBox50.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox50.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox50.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox50.Style.Color = System.Drawing.Color.Red;
             this.textBox50.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -1162,7 +1162,7 @@ namespace BMM_Reports
             // 
             this.textBox52.Format = "{0:P2}";
             this.textBox52.Name = "textBox52";
-            this.textBox52.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox52.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox52.Style.Color = System.Drawing.Color.Red;
             this.textBox52.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox52.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1177,7 +1177,7 @@ namespace BMM_Reports
             // 
             this.textBox53.Format = "{0:P2}";
             this.textBox53.Name = "textBox53";
-            this.textBox53.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999986350536346D));
+            this.textBox53.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox53.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox53.Style.Color = System.Drawing.Color.Red;
             this.textBox53.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
@@ -1190,7 +1190,7 @@ namespace BMM_Reports
             // textBox73
             // 
             this.textBox73.Name = "textBox73";
-            this.textBox73.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.37082648277282715D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox73.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.374D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox73.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox73.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox73.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1201,7 +1201,7 @@ namespace BMM_Reports
             // 
             this.textBox74.Format = "{0:N2}";
             this.textBox74.Name = "textBox74";
-            this.textBox74.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox74.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox74.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox74.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox74.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1213,7 +1213,7 @@ namespace BMM_Reports
             // 
             this.textBox75.Format = "{0:N2}";
             this.textBox75.Name = "textBox75";
-            this.textBox75.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox75.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox75.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox75.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox75.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1225,7 +1225,7 @@ namespace BMM_Reports
             // 
             this.textBox76.Format = "{0:N2}";
             this.textBox76.Name = "textBox76";
-            this.textBox76.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox76.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox76.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox76.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox76.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1237,7 +1237,7 @@ namespace BMM_Reports
             // 
             this.textBox77.Format = "{0:N2}";
             this.textBox77.Name = "textBox77";
-            this.textBox77.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox77.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox77.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox77.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox77.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1249,7 +1249,7 @@ namespace BMM_Reports
             // 
             this.textBox78.Format = "{0:N2}";
             this.textBox78.Name = "textBox78";
-            this.textBox78.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox78.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox78.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox78.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox78.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1261,7 +1261,7 @@ namespace BMM_Reports
             // 
             this.textBox79.Format = "{0:N2}";
             this.textBox79.Name = "textBox79";
-            this.textBox79.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox79.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox79.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox79.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox79.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1273,7 +1273,7 @@ namespace BMM_Reports
             // 
             this.textBox80.Format = "{0:N2}";
             this.textBox80.Name = "textBox80";
-            this.textBox80.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox80.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox80.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox80.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox80.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1285,7 +1285,7 @@ namespace BMM_Reports
             // 
             this.textBox81.Format = "{0:N2}";
             this.textBox81.Name = "textBox81";
-            this.textBox81.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox81.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox81.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox81.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox81.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1297,7 +1297,7 @@ namespace BMM_Reports
             // 
             this.textBox82.Format = "{0:N2}";
             this.textBox82.Name = "textBox82";
-            this.textBox82.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox82.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox82.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox82.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox82.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1309,7 +1309,7 @@ namespace BMM_Reports
             // 
             this.textBox83.Format = "{0:N2}";
             this.textBox83.Name = "textBox83";
-            this.textBox83.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox83.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox83.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox83.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox83.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1321,7 +1321,7 @@ namespace BMM_Reports
             // 
             this.textBox84.Format = "{0:N2}";
             this.textBox84.Name = "textBox84";
-            this.textBox84.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox84.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox84.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox84.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox84.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1333,7 +1333,7 @@ namespace BMM_Reports
             // 
             this.textBox85.Format = "{0:N2}";
             this.textBox85.Name = "textBox85";
-            this.textBox85.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox85.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox85.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox85.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox85.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1345,7 +1345,7 @@ namespace BMM_Reports
             // 
             this.textBox86.Format = "{0:N2}";
             this.textBox86.Name = "textBox86";
-            this.textBox86.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox86.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox86.Style.Color = System.Drawing.Color.Red;
             this.textBox86.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox86.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1358,7 +1358,7 @@ namespace BMM_Reports
             // 
             this.textBox87.Format = "{0:N2}";
             this.textBox87.Name = "textBox87";
-            this.textBox87.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox87.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox87.Style.Color = System.Drawing.Color.Red;
             this.textBox87.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox87.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1371,7 +1371,7 @@ namespace BMM_Reports
             // 
             this.textBox88.Format = "{0:N2}";
             this.textBox88.Name = "textBox88";
-            this.textBox88.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox88.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox88.Style.Color = System.Drawing.Color.Red;
             this.textBox88.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox88.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1384,7 +1384,7 @@ namespace BMM_Reports
             // 
             this.textBox89.Format = "{0:N2}";
             this.textBox89.Name = "textBox89";
-            this.textBox89.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.19000010192394257D));
+            this.textBox89.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox89.Style.Color = System.Drawing.Color.Red;
             this.textBox89.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox89.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1396,7 +1396,7 @@ namespace BMM_Reports
             // textBox91
             // 
             this.textBox91.Name = "textBox91";
-            this.textBox91.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.37082648277282715D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox91.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.374D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox91.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox91.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox91.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1407,7 +1407,7 @@ namespace BMM_Reports
             // 
             this.textBox92.Format = "{0:N2}";
             this.textBox92.Name = "textBox92";
-            this.textBox92.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox92.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox92.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox92.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox92.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1420,7 +1420,7 @@ namespace BMM_Reports
             // 
             this.textBox93.Format = "{0:N2}";
             this.textBox93.Name = "textBox93";
-            this.textBox93.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox93.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox93.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox93.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox93.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1432,7 +1432,7 @@ namespace BMM_Reports
             // 
             this.textBox94.Format = "{0:N2}";
             this.textBox94.Name = "textBox94";
-            this.textBox94.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox94.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox94.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox94.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox94.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1444,7 +1444,7 @@ namespace BMM_Reports
             // 
             this.textBox95.Format = "{0:N2}";
             this.textBox95.Name = "textBox95";
-            this.textBox95.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox95.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox95.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox95.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox95.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1456,7 +1456,7 @@ namespace BMM_Reports
             // 
             this.textBox96.Format = "{0:N2}";
             this.textBox96.Name = "textBox96";
-            this.textBox96.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox96.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox96.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox96.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox96.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1468,7 +1468,7 @@ namespace BMM_Reports
             // 
             this.textBox97.Format = "{0:N2}";
             this.textBox97.Name = "textBox97";
-            this.textBox97.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox97.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox97.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox97.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox97.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1480,7 +1480,7 @@ namespace BMM_Reports
             // 
             this.textBox98.Format = "{0:N2}";
             this.textBox98.Name = "textBox98";
-            this.textBox98.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox98.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox98.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox98.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox98.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1492,7 +1492,7 @@ namespace BMM_Reports
             // 
             this.textBox99.Format = "{0:N2}";
             this.textBox99.Name = "textBox99";
-            this.textBox99.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox99.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox99.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox99.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox99.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1504,7 +1504,7 @@ namespace BMM_Reports
             // 
             this.textBox100.Format = "{0:N2}";
             this.textBox100.Name = "textBox100";
-            this.textBox100.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791155576705933D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox100.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox100.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox100.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox100.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1516,7 +1516,7 @@ namespace BMM_Reports
             // 
             this.textBox101.Format = "{0:N2}";
             this.textBox101.Name = "textBox101";
-            this.textBox101.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox101.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox101.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox101.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox101.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1528,7 +1528,7 @@ namespace BMM_Reports
             // 
             this.textBox102.Format = "{0:N2}";
             this.textBox102.Name = "textBox102";
-            this.textBox102.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox102.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox102.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox102.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox102.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1540,7 +1540,7 @@ namespace BMM_Reports
             // 
             this.textBox103.Format = "{0:N2}";
             this.textBox103.Name = "textBox103";
-            this.textBox103.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox103.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox103.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox103.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox103.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1552,7 +1552,7 @@ namespace BMM_Reports
             // 
             this.textBox104.Format = "{0:N2}";
             this.textBox104.Name = "textBox104";
-            this.textBox104.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox104.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox104.Style.Color = System.Drawing.Color.Red;
             this.textBox104.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox104.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1565,7 +1565,7 @@ namespace BMM_Reports
             // 
             this.textBox105.Format = "{0:N2}";
             this.textBox105.Name = "textBox105";
-            this.textBox105.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox105.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox105.Style.Color = System.Drawing.Color.Red;
             this.textBox105.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox105.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1578,7 +1578,7 @@ namespace BMM_Reports
             // 
             this.textBox106.Format = "{0:N2}";
             this.textBox106.Name = "textBox106";
-            this.textBox106.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox106.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox106.Style.Color = System.Drawing.Color.Red;
             this.textBox106.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox106.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1591,7 +1591,7 @@ namespace BMM_Reports
             // 
             this.textBox107.Format = "{0:N2}";
             this.textBox107.Name = "textBox107";
-            this.textBox107.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.57791149616241455D), Telerik.Reporting.Drawing.Unit.Inch(0.18999989330768585D));
+            this.textBox107.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.583D), Telerik.Reporting.Drawing.Unit.Inch(0.19D));
             this.textBox107.Style.Color = System.Drawing.Color.Red;
             this.textBox107.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox107.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1604,10 +1604,10 @@ namespace BMM_Reports
             // textBox54
             // 
             this.textBox54.Name = "textBox54";
-            this.textBox54.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.499961853027344D), Telerik.Reporting.Drawing.Unit.Inch(0.099999994039535522D));
+            this.textBox54.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.492D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.textBox54.Style.BorderStyle.Bottom = Telerik.Reporting.Drawing.BorderType.Solid;
             this.textBox54.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.None;
-            this.textBox54.Style.BorderWidth.Bottom = Telerik.Reporting.Drawing.Unit.Point(1.2999999523162842D);
+            this.textBox54.Style.BorderWidth.Bottom = Telerik.Reporting.Drawing.Unit.Point(1.3D);
             this.textBox54.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Point(1D);
             this.textBox54.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox54.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1617,7 +1617,7 @@ namespace BMM_Reports
             // textBox72
             // 
             this.textBox72.Name = "textBox72";
-            this.textBox72.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.7825886607170105D), Telerik.Reporting.Drawing.Unit.Inch(0.37999999523162842D));
+            this.textBox72.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.79D), Telerik.Reporting.Drawing.Unit.Inch(0.38D));
             this.textBox72.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(7D);
             this.textBox72.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Point(2D);
             this.textBox72.Style.Padding.Top = Telerik.Reporting.Drawing.Unit.Point(2D);
@@ -1627,24 +1627,24 @@ namespace BMM_Reports
             // textBox59
             // 
             this.textBox59.Name = "textBox59";
-            this.textBox59.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.499961853027344D), Telerik.Reporting.Drawing.Unit.Inch(0.099999994039535522D));
+            this.textBox59.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(10.492D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.textBox59.StyleName = "";
             // 
             // PercentCashLossCollected_ByDays
             // 
+            this.PercentCashLossCollected_ByDays.CommandTimeout = 200;
             this.PercentCashLossCollected_ByDays.ConnectionString = "BMMConnectionString";
             this.PercentCashLossCollected_ByDays.Name = "PercentCashLossCollected_ByDays";
-            this.PercentCashLossCollected_ByDays.Parameters.AddRange(new Telerik.Reporting.SqlDataSourceParameter[] {
-            new Telerik.Reporting.SqlDataSourceParameter("@EndDate", System.Data.DbType.DateTime, "=Parameters.EndDate.Value"),
-            new Telerik.Reporting.SqlDataSourceParameter("@AttorneyID", System.Data.DbType.Int32, "=Parameters.AttorneyID.Value"),
-            new Telerik.Reporting.SqlDataSourceParameter("@CompanyID", System.Data.DbType.Int32, "=Parameters.CompanyID.Value")});
+            this.PercentCashLossCollected_ByDays.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@EndDate", System.Data.DbType.DateTime, "=Parameters.EndDate.Value"));
+            this.PercentCashLossCollected_ByDays.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@AttorneyID", System.Data.DbType.Int32, "=Parameters.AttorneyID.Value"));
+            this.PercentCashLossCollected_ByDays.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@CompanyID", System.Data.DbType.Int32, "=Parameters.CompanyID.Value"));
             this.PercentCashLossCollected_ByDays.ProviderName = "System.Data.SqlClient";
             this.PercentCashLossCollected_ByDays.SelectCommand = "dbo.procGetPercentCash-LossCollectedReport";
             this.PercentCashLossCollected_ByDays.SelectCommandType = Telerik.Reporting.SqlDataSourceCommandType.StoredProcedure;
             // 
             // pageFooterSection1
             // 
-            this.pageFooterSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D);
+            this.pageFooterSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.4D);
             this.pageFooterSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.currentTimeTextBox,
             this.pageInfoTextBox});
@@ -1653,17 +1653,17 @@ namespace BMM_Reports
             // currentTimeTextBox
             // 
             this.currentTimeTextBox.Format = "{0:d}";
-            this.currentTimeTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.10000000149011612D), Telerik.Reporting.Drawing.Unit.Inch(0.10000000149011612D));
+            this.currentTimeTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.1D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.currentTimeTextBox.Name = "currentTimeTextBox";
-            this.currentTimeTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.0187501907348633D), Telerik.Reporting.Drawing.Unit.Inch(0.20833323895931244D));
+            this.currentTimeTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.019D), Telerik.Reporting.Drawing.Unit.Inch(0.208D));
             this.currentTimeTextBox.StyleName = "PageInfo";
             this.currentTimeTextBox.Value = "=NOW()";
             // 
             // pageInfoTextBox
             // 
-            this.pageInfoTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(7.3000006675720215D), Telerik.Reporting.Drawing.Unit.Inch(0.10000000149011612D));
+            this.pageInfoTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(7.3D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.pageInfoTextBox.Name = "pageInfoTextBox";
-            this.pageInfoTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.0999999046325684D), Telerik.Reporting.Drawing.Unit.Inch(0.20833340287208557D));
+            this.pageInfoTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.1D), Telerik.Reporting.Drawing.Unit.Inch(0.208D));
             this.pageInfoTextBox.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right;
             this.pageInfoTextBox.StyleName = "PageInfo";
             this.pageInfoTextBox.Value = "=PageNumber + \" of \" + PageCount";

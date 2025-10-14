@@ -2311,7 +2311,7 @@ namespace BMM.Reports
             // 
             // accountsReceivableAgingSqlDataSource1
             // 
-            this.accountsReceivableAgingSqlDataSource1.CommandTimeout = 120;
+            this.accountsReceivableAgingSqlDataSource1.CommandTimeout = 200;
             this.accountsReceivableAgingSqlDataSource1.ConnectionString = "BMMConnectionString";
             this.accountsReceivableAgingSqlDataSource1.Name = "accountsReceivableAgingSqlDataSource1";
             this.accountsReceivableAgingSqlDataSource1.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@CompanyID", System.Data.DbType.Int32, "= Parameters.CompanyId.Value"));

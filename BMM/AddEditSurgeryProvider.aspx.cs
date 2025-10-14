@@ -257,8 +257,12 @@ namespace BMM
         #region btnGuarantorAuthorization_Click
         protected void btnGuarantorAuthorization_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Documents/SurgeryGuarantorAuthorization.aspx?isk=" + InvoiceSessionKey + "&psk=" + ProviderSessionKey);
+            Response.Redirect("Documents/SurgeryGuarantorAuthorization.aspx?isk=" + InvoiceSessionKey + "&psk=" + ProviderSessionKey + "&format=pdf");
         }
+        protected void btnGuarantorAuthorizationWord_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Documents/SurgeryGuarantorAuthorization.aspx?isk=" + InvoiceSessionKey + "&psk=" + ProviderSessionKey + "&format=word");
+        } 
         #endregion
 
         #region + Services
@@ -930,5 +934,7 @@ namespace BMM
         #endregion
 
         #endregion
+
+       
     }
 }

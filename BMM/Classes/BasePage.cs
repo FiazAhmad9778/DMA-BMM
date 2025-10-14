@@ -72,7 +72,7 @@ namespace BMM.Classes
                         // if no company was matched but at least one exists, use the first one
                         if (_Company == null && companies.Count > 0)
                         {
-                            _Company = companies[0];
+                            _Company = companies[1];
                         }
                         // set the company to the user'p session
                         Session["Company"] = _Company;

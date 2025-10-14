@@ -203,6 +203,7 @@ namespace BMM.Reports
             // 
             // clientPayoffQuotationSqlDataSource
             // 
+            this.clientPayoffQuotationSqlDataSource.CommandTimeout = 200;
             this.clientPayoffQuotationSqlDataSource.ConnectionString = "BMMConnectionString";
             this.clientPayoffQuotationSqlDataSource.Name = "clientPayoffQuotationSqlDataSource";
             this.clientPayoffQuotationSqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@PatientId", System.Data.DbType.Int32, "= Parameters.PatientId.Value"));

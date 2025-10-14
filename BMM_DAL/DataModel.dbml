@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="BMM2" Class="DataModelDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=.\SQL2019;Initial Catalog=DMA-Dev-GG;Persist Security Info=True;User ID=AppUser" SettingsObjectName="BMM_DAL.Properties.Settings" SettingsPropertyName="BMM2ConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=DMA;Persist Security Info=True;User ID=sa;Password=AA1b2c3d456@@" SettingsObjectName="BMM_DAL.Properties.Settings" SettingsPropertyName="BMM2ConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.Attorney" Member="Attorneys">
     <Type Name="Attorney">
       <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />

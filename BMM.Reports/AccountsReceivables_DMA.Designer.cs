@@ -140,6 +140,7 @@ namespace BMM.Reports
             // 
             // accountsReceivablesSqlDataSource
             // 
+            this.accountsReceivablesSqlDataSource.CommandTimeout = 200;
             this.accountsReceivablesSqlDataSource.ConnectionString = "BMMConnectionString";
             this.accountsReceivablesSqlDataSource.Name = "accountsReceivablesSqlDataSource";
             this.accountsReceivablesSqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@StartDate", System.Data.DbType.DateTime, "= Parameters.StartDate.Value"));
@@ -813,6 +814,7 @@ namespace BMM.Reports
             // 
             // accountsReceivablesPastDueDataSource
             // 
+            this.accountsReceivablesPastDueDataSource.CommandTimeout = 200;
             this.accountsReceivablesPastDueDataSource.ConnectionString = "BMMConnectionString";
             this.accountsReceivablesPastDueDataSource.Name = "accountsReceivablesPastDueDataSource";
             this.accountsReceivablesPastDueDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@StartDate", System.Data.DbType.DateTime, "=Parameters.StartDate.Value"));
