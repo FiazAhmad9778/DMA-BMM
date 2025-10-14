@@ -171,6 +171,10 @@
     <Content Include="Controls\UserControl_AttorneyTerms.ascx" />
     <Content Include="Controls\UserControl_Contacts.ascx" />
     <Content Include="AddEditTest.aspx" />
+    <Content Include="DBScript\Job_MarkInvoicesOverDue.sql" />
+    <Content Include="DBScript\Job_UpdateLoanInterest.sql" />
+    <Content Include="DBScript\procMarkInvoicesOverDue.sql" />
+    <Content Include="DBScript\SQLQuery_Create_procUpdateLoanInterest_v2.sql" />
     <Content Include="Default.aspx" />
     <Content Include="ManageICDCodes.aspx" />
     <Content Include="ReportPages\ClientPayoffQuotationReport.aspx" />
@@ -1033,6 +1037,7 @@
     <None Include="BMMDataSet.xss">
       <DependentUpon>BMMDataSet.xsd</DependentUpon>
     </None>
+    <Content Include="DBScript\procUpdateLoanInterest_v2_Documentation.pdf" />
     <None Include="packages.config">
       <SubType>Designer</SubType>
     </None>
@@ -1046,6 +1051,7 @@
     <EmbeddedResource Include="Reports\SurgeryPrintOut.rdlc" />
     <EmbeddedResource Include="Reports\TestPrintOut.rdlc" />
   </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
