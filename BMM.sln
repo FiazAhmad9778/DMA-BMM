@@ -15,15 +15,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfiniedgeLibrary.Exception
 EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "BMM.ReadyRoll", "BMM.ReadyRoll\BMM.ReadyRoll.sqlproj", "{8B29A23B-B092-44CC-A527-D49AC2C9748C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DB Script", "DB Script", "{5705B2EC-FC45-4980-A994-1AE2CD049870}"
-	ProjectSection(SolutionItems) = preProject
-		D:\DB SCRIPT\Job_MarkInvoicesOverDue.sql = D:\DB SCRIPT\Job_MarkInvoicesOverDue.sql
-		D:\DB SCRIPT\Job_UpdateLoanInterest.sql = D:\DB SCRIPT\Job_UpdateLoanInterest.sql
-		D:\DB SCRIPT\procMarkInvoicesOverDue.sql = D:\DB SCRIPT\procMarkInvoicesOverDue.sql
-		D:\DB SCRIPT\Interest Work\procUpdateLoanInterest_v2_Documentation.pdf = D:\DB SCRIPT\Interest Work\procUpdateLoanInterest_v2_Documentation.pdf
-		D:\DB SCRIPT\Interest Work\SQLQuery_Create_procUpdateLoanInterest_v2.sql = D:\DB SCRIPT\Interest Work\SQLQuery_Create_procUpdateLoanInterest_v2.sql
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
