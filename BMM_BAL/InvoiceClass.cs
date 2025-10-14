@@ -123,6 +123,7 @@ namespace BMM_BAL
                         select i).FirstOrDefault();
             }
         }
+
         #endregion
 
         #region GetInvoiceByInvoiceNumberAndCompanyID
@@ -396,7 +397,8 @@ namespace BMM_BAL
             using (DataModelDataContext db = new DataModelDataContext())
             {
                 Invoice invoice = (from i in db.Invoices where i.ID == InvoiceID select i).First();
-
+                if (invoice.InvoiceStatusTypeID == 2)
+                    return 0;
                 decimal ServiceFeeReceived = (from p in invoice.Payments
                                               where p.Active && p.PaymentTypeID == (int)PaymentTypeEnum.Interest
                                               select p.Amount).Sum();
@@ -504,6 +506,8 @@ namespace BMM_BAL
             using (DataModelDataContext db = new DataModelDataContext())
             {
                 invoice = (from i in db.Invoices where i.ID == InvoiceID select i).First();
+                if (invoice.InvoiceStatusTypeID == 2)
+                    return 0;
             }
             if (invoice.InvoiceTypeID == (int)InvoiceClass.InvoiceTypeEnum.Testing)
             {
@@ -684,6 +688,10 @@ namespace BMM_BAL
                 invoice.DatePaid = DatePaid;
                 invoice.InvoiceClosedDate = InvoiceClosedDate;
                 invoice.InvoiceStatusTypeID = InvoiceStatusID;
+                if (invoice.InvoiceStatusTypeID == 2)
+                {
+                    invoice.CalculatedCumulativeIntrest = 0;
+                }
                 if (UseAttorneyTerms == 1)
                 {
                     invoice.UseAttorneyTerms = true;
@@ -985,7 +993,41 @@ namespace BMM_BAL
                         select i).ToList();
             }
         }
+        public static InvoiceResult SearchInvoices_ByPatientIDWithPagination(Int32 PatientID, bool LoadInvoiceAttorney, int skip,
+    int take)
+        {
+            using (DataModelDataContext db = new DataModelDataContext())
+            {
+                if (LoadInvoiceAttorney)
+                {
+                    DataLoadOptions options = new DataLoadOptions();
+                    options.LoadWith<Invoice>(i => i.InvoiceAttorney);
+                    db.LoadOptions = options;
+                }
 
+                var query = from i in db.Invoices
+                             where i.InvoicePatient.PatientID == PatientID
+                                  && i.Active
+                                  && i.InvoicePatient.Active
+                             select i;
+                int totalCount = query.Count();
+                var invoices = query
+                    .OrderBy(i => i.ID) // change field if needed
+                    .Skip(skip)
+                    .Take(take)
+                    .ToList();
+                return new InvoiceResult
+                {
+                    Invoices = invoices,
+                    TotalCount = totalCount
+                };
+            }
+        }
+        public class InvoiceResult
+        {
+            public List<Invoice> Invoices { get; set; }
+            public int TotalCount { get; set; }
+        }
 
         #endregion
 
@@ -1229,17 +1271,29 @@ namespace BMM_BAL
 
 
         #region GetGeneralStatistics
+        //THIS METHOD IS NOT WORKING
 
+        //public static procGetGeneralStatisticsResult GetGeneralStatistics(DateTime StartDate, DateTime EndDate, int CompanyId)
+        //{
+        //    procGetGeneralStatisticsResult retval = new procGetGeneralStatisticsResult();
+
+        //    using (DataModelDataContext db = new DataModelDataContext())
+        //    {
+        //        retval = db.procGetGeneralStatistics(StartDate, EndDate, CompanyId).FirstOrDefault();
+        //    }
+
+        //    return retval;
+        //}
+
+        // I HAVE ADDED NEW METHOD BELOW
         public static procGetGeneralStatisticsResult GetGeneralStatistics(DateTime StartDate, DateTime EndDate, int CompanyId)
         {
-            procGetGeneralStatisticsResult retval = new procGetGeneralStatisticsResult();
-
             using (DataModelDataContext db = new DataModelDataContext())
             {
-                retval = db.procGetGeneralStatistics(StartDate, EndDate, CompanyId).FirstOrDefault();
+                // Materialize the query immediately by calling FirstOrDefault here
+                var result = db.procGetGeneralStatistics(StartDate, EndDate, CompanyId).FirstOrDefault();
+                return result;
             }
-
-            return retval;
         }
 
         #endregion

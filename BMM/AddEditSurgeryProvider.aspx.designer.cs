@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace BMM {
-    
-    
-    public partial class AddEditSurgeryProvider {
-        
+namespace BMM
+{
+
+
+    public partial class AddEditSurgeryProvider
+    {
+
         /// <summary>
         /// txtID control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtID;
-        
+
         /// <summary>
         /// txtProviderID control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtProviderID;
-        
+
         /// <summary>
         /// txtInvoiceProviderID control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtInvoiceProviderID;
-        
+
         /// <summary>
         /// btnEditService control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditService;
-        
+
         /// <summary>
         /// btnDeleteService control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDeleteService;
-        
+
         /// <summary>
         /// btnEditPayment control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditPayment;
-        
+
         /// <summary>
         /// btnDeletePayment control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDeletePayment;
-        
+
         /// <summary>
         /// btnEditCPTCharge control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditCPTCharge;
-        
+
         /// <summary>
         /// btnDeleteCPTCharge control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDeleteCPTCharge;
-        
+
         /// <summary>
         /// litAddEditHeader control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litAddEditHeader;
-        
+
         /// <summary>
         /// btnGuarantorAuthorization control.
         /// </summary>
@@ -110,7 +112,16 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnGuarantorAuthorization;
-        
+
+        /// <summary>
+        /// btnGuarantorAuthorizationWord control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGuarantorAuthorizationWord;
+
         /// <summary>
         /// rcbProviderID control.
         /// </summary>
@@ -119,7 +130,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadComboBox rcbProviderID;
-        
+
         /// <summary>
         /// rfvProviderID control.
         /// </summary>
@@ -128,7 +139,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvProviderID;
-        
+
         /// <summary>
         /// tblAddEditServices control.
         /// </summary>
@@ -137,7 +148,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlTable tblAddEditServices;
-        
+
         /// <summary>
         /// txtEstimatedCost control.
         /// </summary>
@@ -146,7 +157,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtEstimatedCost;
-        
+
         /// <summary>
         /// txtCost control.
         /// </summary>
@@ -155,7 +166,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtCost;
-        
+
         /// <summary>
         /// rfvCost control.
         /// </summary>
@@ -164,7 +175,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCost;
-        
+
         /// <summary>
         /// txtDiscount control.
         /// </summary>
@@ -173,7 +184,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtDiscount;
-        
+
         /// <summary>
         /// txtPPODiscount control.
         /// </summary>
@@ -182,7 +193,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtPPODiscount;
-        
+
         /// <summary>
         /// rfvPPODiscount control.
         /// </summary>
@@ -191,7 +202,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPPODiscount;
-        
+
         /// <summary>
         /// rdpDueDate control.
         /// </summary>
@@ -200,7 +211,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadDatePicker rdpDueDate;
-        
+
         /// <summary>
         /// rfvDueDate control.
         /// </summary>
@@ -209,7 +220,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDueDate;
-        
+
         /// <summary>
         /// txtAmountDue control.
         /// </summary>
@@ -218,7 +229,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtAmountDue;
-        
+
         /// <summary>
         /// cbxCalculate control.
         /// </summary>
@@ -227,7 +238,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox cbxCalculate;
-        
+
         /// <summary>
         /// txtAccountNumber control.
         /// </summary>
@@ -236,7 +247,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadTextBox txtAccountNumber;
-        
+
         /// <summary>
         /// btnServiceAdd control.
         /// </summary>
@@ -245,7 +256,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnServiceAdd;
-        
+
         /// <summary>
         /// btnServiceCancel control.
         /// </summary>
@@ -254,7 +265,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnServiceCancel;
-        
+
         /// <summary>
         /// btnServiceSave control.
         /// </summary>
@@ -263,7 +274,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnServiceSave;
-        
+
         /// <summary>
         /// txtServiceID control.
         /// </summary>
@@ -272,7 +283,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtServiceID;
-        
+
         /// <summary>
         /// grdServices control.
         /// </summary>
@@ -281,7 +292,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadGrid grdServices;
-        
+
         /// <summary>
         /// tblPayments control.
         /// </summary>
@@ -290,7 +301,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlTable tblPayments;
-        
+
         /// <summary>
         /// rdpDatePaid control.
         /// </summary>
@@ -299,7 +310,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadDatePicker rdpDatePaid;
-        
+
         /// <summary>
         /// rfvDatePaid control.
         /// </summary>
@@ -308,7 +319,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDatePaid;
-        
+
         /// <summary>
         /// txtPaymentAmount control.
         /// </summary>
@@ -317,7 +328,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtPaymentAmount;
-        
+
         /// <summary>
         /// rfvPaymentAmount control.
         /// </summary>
@@ -326,7 +337,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPaymentAmount;
-        
+
         /// <summary>
         /// rcbPaymentType control.
         /// </summary>
@@ -335,7 +346,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadComboBox rcbPaymentType;
-        
+
         /// <summary>
         /// rfvPaymentType control.
         /// </summary>
@@ -344,7 +355,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPaymentType;
-        
+
         /// <summary>
         /// txtCheckNumber control.
         /// </summary>
@@ -353,7 +364,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadTextBox txtCheckNumber;
-        
+
         /// <summary>
         /// btnPaymentAdd control.
         /// </summary>
@@ -362,7 +373,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPaymentAdd;
-        
+
         /// <summary>
         /// btnPaymentCancel control.
         /// </summary>
@@ -371,7 +382,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPaymentCancel;
-        
+
         /// <summary>
         /// btnPaymentSave control.
         /// </summary>
@@ -380,7 +391,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPaymentSave;
-        
+
         /// <summary>
         /// txtPaymentID control.
         /// </summary>
@@ -389,7 +400,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPaymentID;
-        
+
         /// <summary>
         /// grdPayments control.
         /// </summary>
@@ -398,7 +409,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadGrid grdPayments;
-        
+
         /// <summary>
         /// tblAddEditCPTCharges control.
         /// </summary>
@@ -407,7 +418,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlTable tblAddEditCPTCharges;
-        
+
         /// <summary>
         /// rcbCPTCodeID control.
         /// </summary>
@@ -416,7 +427,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadComboBox rcbCPTCodeID;
-        
+
         /// <summary>
         /// rfvCPTCodeID control.
         /// </summary>
@@ -425,7 +436,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCPTCodeID;
-        
+
         /// <summary>
         /// cvCPTCode control.
         /// </summary>
@@ -434,7 +445,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CustomValidator cvCPTCode;
-        
+
         /// <summary>
         /// txtAmount control.
         /// </summary>
@@ -443,7 +454,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtAmount;
-        
+
         /// <summary>
         /// rfvAmount control.
         /// </summary>
@@ -452,7 +463,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvAmount;
-        
+
         /// <summary>
         /// splchkDescription control.
         /// </summary>
@@ -461,7 +472,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadSpell splchkDescription;
-        
+
         /// <summary>
         /// txtDescription control.
         /// </summary>
@@ -470,7 +481,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadTextBox txtDescription;
-        
+
         /// <summary>
         /// btnCPTChargeAdd control.
         /// </summary>
@@ -479,7 +490,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCPTChargeAdd;
-        
+
         /// <summary>
         /// btnCPTChargeCancel control.
         /// </summary>
@@ -488,7 +499,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCPTChargeCancel;
-        
+
         /// <summary>
         /// btnCPTChargeSave control.
         /// </summary>
@@ -497,7 +508,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCPTChargeSave;
-        
+
         /// <summary>
         /// txtCPTChargeID control.
         /// </summary>
@@ -506,7 +517,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCPTChargeID;
-        
+
         /// <summary>
         /// grdCPTCharges control.
         /// </summary>
@@ -515,7 +526,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadGrid grdCPTCharges;
-        
+
         /// <summary>
         /// txtTotalCTPCharges control.
         /// </summary>
@@ -524,7 +535,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadNumericTextBox txtTotalCTPCharges;
-        
+
         /// <summary>
         /// btnCancel control.
         /// </summary>
@@ -533,7 +544,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
-        
+
         /// <summary>
         /// btnSave control.
         /// </summary>
@@ -542,7 +553,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-        
+
         /// <summary>
         /// radAjaxManager control.
         /// </summary>
@@ -551,7 +562,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadAjaxManager radAjaxManager;
-        
+
         /// <summary>
         /// RadWindowManager control.
         /// </summary>
@@ -560,7 +571,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadWindowManager RadWindowManager;
-        
+
         /// <summary>
         /// ConfirmDeleteService control.
         /// </summary>
@@ -569,7 +580,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadWindow ConfirmDeleteService;
-        
+
         /// <summary>
         /// ConfirmDeletePayment control.
         /// </summary>
@@ -578,7 +589,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadWindow ConfirmDeletePayment;
-        
+
         /// <summary>
         /// ConfirmDeleteCPTCharge control.
         /// </summary>
@@ -587,7 +598,7 @@ namespace BMM {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::Telerik.Web.UI.RadWindow ConfirmDeleteCPTCharge;
-        
+
         /// <summary>
         /// ProviderInformation control.
         /// </summary>

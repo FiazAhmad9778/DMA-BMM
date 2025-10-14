@@ -12,7 +12,7 @@ namespace BMM_DAL.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.11.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.10.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -26,53 +26,10 @@ namespace BMM_DAL.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=10.73.77.199;Initial Catalog=BMM;Persist Security Info=True;User ID=s" +
-            "a;Password=INF8902#")]
-        public string BMMConnectionString {
-            get {
-                return ((string)(this["BMMConnectionString"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=dev-sql08;Initial Catalog=BMM;Persist Security Info=True;User ID=sa;P" +
-            "assword=INF8902#")]
-        public string BMMConnectionString1 {
-            get {
-                return ((string)(this["BMMConnectionString1"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=dev-sql08;Initial Catalog=BMM;User ID=sa;Password=INF8902#")]
-        public string BMMConnectionString2 {
-            get {
-                return ((string)(this["BMMConnectionString2"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.\\SQL2019;Initial Catalog=DMA-Dev-GG;Persist Security Info=True;User " +
-            "ID=AppUser;Password=Time2Run")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Server=localhost;Database=DMA;Trusted_Connection=True;")]
         public string BMM2ConnectionString {
             get {
                 return ((string)(this["BMM2ConnectionString"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.\\SQL2019;Initial Catalog=DMA-Dev-GG;Integrated Security=True")]
-        public string BMM_MainConnectionString {
-            get {
-                return ((string)(this["BMM_MainConnectionString"]));
             }
         }
     }

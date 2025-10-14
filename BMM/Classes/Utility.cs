@@ -10,6 +10,7 @@ namespace BMM.Classes
     public class Utility
     {
         public static List<Invoice> Invoices;
+        public static InvoiceTotals GrandTotals;
 
         #region GenerateRandomPassword
         /// <summary>
@@ -35,6 +36,15 @@ namespace BMM.Classes
             if (String.IsNullOrEmpty(ssn) || ssn.Length != 9)
                 return ssn;
             return ssn.Substring(0, 3) + "-" + ssn.Substring(3, 2) + "-" + ssn.Substring(5, 4);
+        }
+        public class InvoiceTotals
+        {
+            public double InvoiceTotal { get; set; }
+            public double CostOfGoodsSoldTotal { get; set; }
+            public double PPODiscountTotal { get; set; }
+            public double PrincipalTotal { get; set; }
+            public double InterestTotal { get; set; }
+            public double BalanceTotal { get; set; }
         }
     }
 }

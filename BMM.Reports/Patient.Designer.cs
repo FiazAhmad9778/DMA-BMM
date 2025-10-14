@@ -41,9 +41,9 @@ namespace BMM.Reports
             // patLastNameCaptionTextBox
             // 
             this.patLastNameCaptionTextBox.CanGrow = true;
-            this.patLastNameCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.099999748170375824D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.patLastNameCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.1D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.patLastNameCaptionTextBox.Name = "patLastNameCaptionTextBox";
-            this.patLastNameCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8000001907348633D), Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D));
+            this.patLastNameCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
             this.patLastNameCaptionTextBox.Style.Font.Bold = true;
             this.patLastNameCaptionTextBox.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.patLastNameCaptionTextBox.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(2D);
@@ -56,9 +56,9 @@ namespace BMM.Reports
             // invoiceNumberCaptionTextBox
             // 
             this.invoiceNumberCaptionTextBox.CanGrow = true;
-            this.invoiceNumberCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.9000791311264038D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.invoiceNumberCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.9D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.invoiceNumberCaptionTextBox.Name = "invoiceNumberCaptionTextBox";
-            this.invoiceNumberCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0790491104125977D), Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D));
+            this.invoiceNumberCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.079D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
             this.invoiceNumberCaptionTextBox.Style.Font.Bold = true;
             this.invoiceNumberCaptionTextBox.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.invoiceNumberCaptionTextBox.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(2D);
@@ -71,9 +71,9 @@ namespace BMM.Reports
             // isCompleteCaptionTextBox
             // 
             this.isCompleteCaptionTextBox.CanGrow = true;
-            this.isCompleteCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.9792070388793945D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.isCompleteCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.979D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.isCompleteCaptionTextBox.Name = "isCompleteCaptionTextBox";
-            this.isCompleteCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.99992084503173828D), Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D));
+            this.isCompleteCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
             this.isCompleteCaptionTextBox.Style.Font.Bold = true;
             this.isCompleteCaptionTextBox.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.isCompleteCaptionTextBox.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(2D);
@@ -86,9 +86,9 @@ namespace BMM.Reports
             // attFirstNameCaptionTextBox
             // 
             this.attFirstNameCaptionTextBox.CanGrow = true;
-            this.attFirstNameCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.9792068004608154D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.attFirstNameCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.979D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.attFirstNameCaptionTextBox.Name = "attFirstNameCaptionTextBox";
-            this.attFirstNameCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8207937479019165D), Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D));
+            this.attFirstNameCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.821D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
             this.attFirstNameCaptionTextBox.Style.Font.Bold = true;
             this.attFirstNameCaptionTextBox.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.attFirstNameCaptionTextBox.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(2D);
@@ -101,9 +101,9 @@ namespace BMM.Reports
             // endingBalanceCaptionTextBox
             // 
             this.endingBalanceCaptionTextBox.CanGrow = true;
-            this.endingBalanceCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.800079345703125D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.endingBalanceCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.8D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.endingBalanceCaptionTextBox.Name = "endingBalanceCaptionTextBox";
-            this.endingBalanceCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.1999213695526123D), Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D));
+            this.endingBalanceCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
             this.endingBalanceCaptionTextBox.Style.Font.Bold = true;
             this.endingBalanceCaptionTextBox.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.endingBalanceCaptionTextBox.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(2D);
@@ -117,9 +117,9 @@ namespace BMM.Reports
             // invoiceTypeCaptionTextBox
             // 
             this.invoiceTypeCaptionTextBox.CanGrow = true;
-            this.invoiceTypeCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(7.00007963180542D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.invoiceTypeCaptionTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(7D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.invoiceTypeCaptionTextBox.Name = "invoiceTypeCaptionTextBox";
-            this.invoiceTypeCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.8999602198600769D), Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D));
+            this.invoiceTypeCaptionTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9D), Telerik.Reporting.Drawing.Unit.Inch(0.4D));
             this.invoiceTypeCaptionTextBox.Style.Font.Bold = true;
             this.invoiceTypeCaptionTextBox.Style.Padding.Bottom = Telerik.Reporting.Drawing.Unit.Pixel(2D);
             this.invoiceTypeCaptionTextBox.Style.Padding.Left = Telerik.Reporting.Drawing.Unit.Pixel(5D);
@@ -131,19 +131,19 @@ namespace BMM.Reports
             // 
             // patientReportSqlDataSource
             // 
+            this.patientReportSqlDataSource.CommandTimeout = 200;
             this.patientReportSqlDataSource.ConnectionString = "BMMConnectionString";
             this.patientReportSqlDataSource.Name = "patientReportSqlDataSource";
-            this.patientReportSqlDataSource.Parameters.AddRange(new Telerik.Reporting.SqlDataSourceParameter[] {
-            new Telerik.Reporting.SqlDataSourceParameter("@CompanyID", System.Data.DbType.Int32, "= Parameters.CompanyID.Value")});
+            this.patientReportSqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@CompanyID", System.Data.DbType.Int32, "= Parameters.CompanyID.Value"));
             this.patientReportSqlDataSource.ProviderName = "System.Data.SqlClient";
             this.patientReportSqlDataSource.SelectCommand = "dbo.procGetPatientReport";
             this.patientReportSqlDataSource.SelectCommandType = Telerik.Reporting.SqlDataSourceCommandType.StoredProcedure;
             // 
             // reportNameTextBox
             // 
-            this.reportNameTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.099999748170375824D), Telerik.Reporting.Drawing.Unit.Inch(0.099999986588954926D));
+            this.reportNameTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.1D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.reportNameTextBox.Name = "reportNameTextBox";
-            this.reportNameTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.099921703338623D), Telerik.Reporting.Drawing.Unit.Inch(0.32083335518836975D));
+            this.reportNameTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(4.1D), Telerik.Reporting.Drawing.Unit.Inch(0.321D));
             this.reportNameTextBox.Style.Font.Bold = true;
             this.reportNameTextBox.Style.Font.Size = Telerik.Reporting.Drawing.Unit.Point(16D);
             this.reportNameTextBox.StyleName = "PageInfo";
@@ -151,15 +151,15 @@ namespace BMM.Reports
             // 
             // textBox3
             // 
-            this.textBox3.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.1999998092651367D), Telerik.Reporting.Drawing.Unit.Inch(0.20000004768371582D));
+            this.textBox3.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(4.2D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.700040340423584D), Telerik.Reporting.Drawing.Unit.Inch(0.22083330154418945D));
+            this.textBox3.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(3.7D), Telerik.Reporting.Drawing.Unit.Inch(0.221D));
             this.textBox3.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right;
             this.textBox3.Value = "=\"Date Generated: \" + Format(\"{0:d}\", Now())";
             // 
             // reportFooter
             // 
-            this.reportFooter.Height = Telerik.Reporting.Drawing.Unit.Inch(0.40000009536743164D);
+            this.reportFooter.Height = Telerik.Reporting.Drawing.Unit.Inch(0.4D);
             this.reportFooter.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.textBox1,
             this.textBox2});
@@ -167,24 +167,24 @@ namespace BMM.Reports
             // 
             // textBox1
             // 
-            this.textBox1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5D), Telerik.Reporting.Drawing.Unit.Inch(0.15611188113689423D));
+            this.textBox1.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5D), Telerik.Reporting.Drawing.Unit.Inch(0.156D));
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.89999991655349731D), Telerik.Reporting.Drawing.Unit.Inch(0.24388821423053742D));
+            this.textBox1.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9D), Telerik.Reporting.Drawing.Unit.Inch(0.244D));
             this.textBox1.Style.Font.Bold = true;
             this.textBox1.Value = "Final Total:";
             // 
             // textBox2
             // 
-            this.textBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.9000792503356934D), Telerik.Reporting.Drawing.Unit.Inch(0.15611188113689423D));
+            this.textBox2.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.9D), Telerik.Reporting.Drawing.Unit.Inch(0.156D));
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.1999202966690064D), Telerik.Reporting.Drawing.Unit.Inch(0.24388821423053742D));
+            this.textBox2.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2D), Telerik.Reporting.Drawing.Unit.Inch(0.244D));
             this.textBox2.Style.Font.Bold = false;
             this.textBox2.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right;
             this.textBox2.Value = "= Format(\"{0:C}\",Sum(Fields.EndingBalance))";
             // 
             // detail
             // 
-            this.detail.Height = Telerik.Reporting.Drawing.Unit.Inch(0.22700475156307221D);
+            this.detail.Height = Telerik.Reporting.Drawing.Unit.Inch(0.227D);
             this.detail.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.patLastNameDataTextBox,
             this.invoiceNumberDataTextBox,
@@ -197,9 +197,9 @@ namespace BMM.Reports
             // patLastNameDataTextBox
             // 
             this.patLastNameDataTextBox.CanGrow = true;
-            this.patLastNameDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.099999986588954926D), Telerik.Reporting.Drawing.Unit.Inch(3.9419159293174744E-05D));
+            this.patLastNameDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0.1D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.patLastNameDataTextBox.Name = "patLastNameDataTextBox";
-            this.patLastNameDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8000001907348633D), Telerik.Reporting.Drawing.Unit.Inch(0.22696532309055328D));
+            this.patLastNameDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8D), Telerik.Reporting.Drawing.Unit.Inch(0.227D));
             this.patLastNameDataTextBox.Style.BorderColor.Top = System.Drawing.Color.LightGray;
             this.patLastNameDataTextBox.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.patLastNameDataTextBox.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1D);
@@ -214,9 +214,9 @@ namespace BMM.Reports
             // invoiceNumberDataTextBox
             // 
             this.invoiceNumberDataTextBox.CanGrow = true;
-            this.invoiceNumberDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.9000791311264038D), Telerik.Reporting.Drawing.Unit.Inch(3.9419159293174744E-05D));
+            this.invoiceNumberDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(1.9D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.invoiceNumberDataTextBox.Name = "invoiceNumberDataTextBox";
-            this.invoiceNumberDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.0790492296218872D), Telerik.Reporting.Drawing.Unit.Inch(0.22696532309055328D));
+            this.invoiceNumberDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.079D), Telerik.Reporting.Drawing.Unit.Inch(0.227D));
             this.invoiceNumberDataTextBox.Style.BorderColor.Top = System.Drawing.Color.LightGray;
             this.invoiceNumberDataTextBox.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.invoiceNumberDataTextBox.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1D);
@@ -231,9 +231,9 @@ namespace BMM.Reports
             // isCompleteDataTextBox
             // 
             this.isCompleteDataTextBox.CanGrow = true;
-            this.isCompleteDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.9792070388793945D), Telerik.Reporting.Drawing.Unit.Inch(3.9419159293174744E-05D));
+            this.isCompleteDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(2.979D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.isCompleteDataTextBox.Name = "isCompleteDataTextBox";
-            this.isCompleteDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.99992078542709351D), Telerik.Reporting.Drawing.Unit.Inch(0.22696532309055328D));
+            this.isCompleteDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1D), Telerik.Reporting.Drawing.Unit.Inch(0.227D));
             this.isCompleteDataTextBox.Style.BorderColor.Top = System.Drawing.Color.LightGray;
             this.isCompleteDataTextBox.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.isCompleteDataTextBox.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1D);
@@ -248,9 +248,9 @@ namespace BMM.Reports
             // attFirstNameDataTextBox
             // 
             this.attFirstNameDataTextBox.CanGrow = true;
-            this.attFirstNameDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.9792063236236572D), Telerik.Reporting.Drawing.Unit.Inch(3.9419159293174744E-05D));
+            this.attFirstNameDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.979D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.attFirstNameDataTextBox.Name = "attFirstNameDataTextBox";
-            this.attFirstNameDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.8207937479019165D), Telerik.Reporting.Drawing.Unit.Inch(0.22696532309055328D));
+            this.attFirstNameDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.821D), Telerik.Reporting.Drawing.Unit.Inch(0.227D));
             this.attFirstNameDataTextBox.Style.BorderColor.Top = System.Drawing.Color.LightGray;
             this.attFirstNameDataTextBox.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.attFirstNameDataTextBox.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1D);
@@ -265,9 +265,9 @@ namespace BMM.Reports
             // endingBalanceDataTextBox
             // 
             this.endingBalanceDataTextBox.CanGrow = true;
-            this.endingBalanceDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.800079345703125D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.endingBalanceDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(5.8D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.endingBalanceDataTextBox.Name = "endingBalanceDataTextBox";
-            this.endingBalanceDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.1999210119247437D), Telerik.Reporting.Drawing.Unit.Inch(0.22696532309055328D));
+            this.endingBalanceDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(1.2D), Telerik.Reporting.Drawing.Unit.Inch(0.227D));
             this.endingBalanceDataTextBox.Style.BorderColor.Top = System.Drawing.Color.LightGray;
             this.endingBalanceDataTextBox.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.endingBalanceDataTextBox.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1D);
@@ -283,9 +283,9 @@ namespace BMM.Reports
             // invoiceTypeDataTextBox
             // 
             this.invoiceTypeDataTextBox.CanGrow = true;
-            this.invoiceTypeDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(7.00007963180542D), Telerik.Reporting.Drawing.Unit.Inch(0D));
+            this.invoiceTypeDataTextBox.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(7D), Telerik.Reporting.Drawing.Unit.Inch(0D));
             this.invoiceTypeDataTextBox.Name = "invoiceTypeDataTextBox";
-            this.invoiceTypeDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.899959921836853D), Telerik.Reporting.Drawing.Unit.Inch(0.22696532309055328D));
+            this.invoiceTypeDataTextBox.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(0.9D), Telerik.Reporting.Drawing.Unit.Inch(0.227D));
             this.invoiceTypeDataTextBox.Style.BorderColor.Top = System.Drawing.Color.LightGray;
             this.invoiceTypeDataTextBox.Style.BorderStyle.Top = Telerik.Reporting.Drawing.BorderType.Solid;
             this.invoiceTypeDataTextBox.Style.BorderWidth.Top = Telerik.Reporting.Drawing.Unit.Pixel(1D);
@@ -299,15 +299,15 @@ namespace BMM.Reports
             // 
             // textBox4
             // 
-            this.textBox4.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(3.9418537198798731E-05D), Telerik.Reporting.Drawing.Unit.Inch(0.0999608039855957D));
+            this.textBox4.Location = new Telerik.Reporting.Drawing.PointU(Telerik.Reporting.Drawing.Unit.Inch(0D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(7.9000000953674316D), Telerik.Reporting.Drawing.Unit.Inch(0.19999997317790985D));
+            this.textBox4.Size = new Telerik.Reporting.Drawing.SizeU(Telerik.Reporting.Drawing.Unit.Inch(7.9D), Telerik.Reporting.Drawing.Unit.Inch(0.2D));
             this.textBox4.Style.TextAlign = Telerik.Reporting.Drawing.HorizontalAlign.Right;
             this.textBox4.Value = "= \"Page \" + PageNumber + \" of \" + PageCount";
             // 
             // reportHeaderSection1
             // 
-            this.reportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.40000000596046448D);
+            this.reportHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.4D);
             this.reportHeaderSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.patLastNameCaptionTextBox,
             this.invoiceNumberCaptionTextBox,
@@ -319,7 +319,7 @@ namespace BMM.Reports
             // 
             // pageFooterSection1
             // 
-            this.pageFooterSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.37299522757530212D);
+            this.pageFooterSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.373D);
             this.pageFooterSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.textBox4});
             this.pageFooterSection1.Name = "pageFooterSection1";
@@ -327,7 +327,7 @@ namespace BMM.Reports
             // 
             // pageHeaderSection1
             // 
-            this.pageHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.42083325982093811D);
+            this.pageHeaderSection1.Height = Telerik.Reporting.Drawing.Unit.Inch(0.421D);
             this.pageHeaderSection1.Items.AddRange(new Telerik.Reporting.ReportItemBase[] {
             this.reportNameTextBox,
             this.textBox3});
@@ -345,7 +345,7 @@ namespace BMM.Reports
             this.pageFooterSection1,
             this.pageHeaderSection1});
             this.Name = "Patient";
-            this.PageSettings.Margins = new Telerik.Reporting.Drawing.MarginsU(Telerik.Reporting.Drawing.Unit.Inch(0.25D), Telerik.Reporting.Drawing.Unit.Inch(0.25D), Telerik.Reporting.Drawing.Unit.Inch(0.10000000149011612D), Telerik.Reporting.Drawing.Unit.Inch(0.10000000149011612D));
+            this.PageSettings.Margins = new Telerik.Reporting.Drawing.MarginsU(Telerik.Reporting.Drawing.Unit.Inch(0.25D), Telerik.Reporting.Drawing.Unit.Inch(0.25D), Telerik.Reporting.Drawing.Unit.Inch(0.1D), Telerik.Reporting.Drawing.Unit.Inch(0.1D));
             this.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.Letter;
             this.Sortings.Add(new Telerik.Reporting.Sorting("=Fields.PatLastName", Telerik.Reporting.SortDirection.Asc));
             this.Sortings.Add(new Telerik.Reporting.Sorting("=Fields.PatFirstName", Telerik.Reporting.SortDirection.Asc));
@@ -381,7 +381,7 @@ namespace BMM.Reports
             styleRule2,
             styleRule3,
             styleRule4});
-            this.Width = Telerik.Reporting.Drawing.Unit.Inch(7.9999604225158691D);
+            this.Width = Telerik.Reporting.Drawing.Unit.Inch(8D);
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }

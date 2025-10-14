@@ -1,10 +1,15 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Master.Master" AutoEventWireup="true" CodeBehind="InvoiceSearch.aspx.cs" Inherits="BMM.InvoiceSearch" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <meta http-equiv="Cache-Control" content="private, max-age=600" />
     <link href="/CSS/InvoiceSearch.css" rel="stylesheet" type="text/css" />
+
     <script type="text/javascript">
         function ClientPayoffQuotation() {
+            debugger;
             var oWnd = $find("<%= rwClientPayoffQuotation.ClientID %>");
-            var id = $('#<%= txtPatientId.ClientID %>').val();
+           <%-- var id = $('#<%= txtPatientId.ClientID %>').val();--%>
+
+            var id = $('#<%= divPatientinformation.ClientID %>').data('patientid');
             oWnd.setUrl("/Windows/ClientPayoffQuotationPopUp.aspx?id=" + id);
             oWnd.show();
         }
@@ -28,14 +33,32 @@
                 $get("<%= btnSearch.ClientID %>").click();
             }
         }
+
+        function PleaseWaitForToDate(sender, args) {
+            return showPleaseWait();
+
+        }
+        function showPleaseWait() {
+            var litError = document.getElementById("<%= litError.ClientID %>");
+            if (litError) {
+                litError.innerText = "Please wait...";
+            }
+            return true;
+        }
+     
     </script>
+  
 </asp:Content>
+
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="Hidden">
-        <asp:TextBox ID="txtPatientId" runat="server" />
+        <asp:TextBox ID="txtPatientId" runat="server" ClientIDMode="Static" />
     </div>
     <h1>Invoices</h1>
     <asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnSearch">
+        <asp:ScriptManagerProxy ID="ScriptManagerProxy1" runat="server" /> 
+        <%--<asp:UpdatePanel ID="updCheckByDate" runat="server" UpdateMode="Conditional">--%>
+         <%--<ContentTemplate>--%>
         <table class="Form" cellpadding="0" cellspacing="0">
             <tbody>
                 <tr>
@@ -70,26 +93,53 @@
                     <td><Telerik:RadDatePicker ID="rdpDateOfService" runat="server" DateInput-DateFormat="MM/dd/yyyy" ShowPopupOnFocus="true" /></td>
                     <td><span id="DateError" class="ErrorText"></span></td>
                 </tr>
+                    <tr>
+                    <td colspan="3">
+                        <asp:CheckBox ID="chkSearchByDate" runat="server" Text="Search by Date"
+                            AutoPostBack="true" OnCheckedChanged="rbSearchByDate_CheckedChanged" />
+                    </td>
+                </tr>
+                <tr>
+                     <th><label for="<%= rdpFromDate.ClientID %>">From Date:</label></th>
+                    <td><Telerik:RadDatePicker ID="rdpFromDate" runat="server" DateInput-DateFormat="MM/dd/yyyy" ShowPopupOnFocus="true" /></td>
+                    <td><span id="DateError" class="ErrorText"></span></td>
+                </tr>
+                <tr>
+                    <th><label for="<%= rdpToDate.ClientID %>">To Date:</label></th>
+                    <td><Telerik:RadDatePicker ID="rdpToDate" runat="server" DateInput-DateFormat="MM/dd/yyyy" DateInput-ClientEvents-OnValueChanged="PleaseWaitForToDate" OnSelectedDateChanged="rdpToDate_SelectedDateChanged" AutoPostBack="true" ShowPopupOnFocus="true" /></td>
+                    <td><span id="DateError" class="ErrorText"></span></td>
+                </tr>
+                 <tr style="margin-bottom:5px;" id="rcbInvoiceTypeTR" runat="server">
+                    <th><label for="<%= rcbInvoiceType.ClientID %>">Type:</label></th>
+                    <td><Telerik:RadComboBox ID="rcbInvoiceType" OnSelectedIndexChanged="rcbInvoiceType_SelectedIndexChanged" runat="server" AutoPostBack="true" EmptyMessage="Please Select Invoice Type!"
+                         /></td>
+                </tr>
+               
                 <tr>
                     <th></th>
-                    <td class="Buttons"><asp:Button ID="btnSearch" runat="server" Text="Search" CausesValidation="true" OnClick="btnSearch_Click" /></td>
-                    <td><a href="/InvoiceSearchByAttorney.aspx">Search by Attorney</a></td>
+                    <td class="Buttons"><asp:Button ID="btnSearch" runat="server" Text="Search" CausesValidation="true" OnClick="btnSearch_Click" OnClientClick="return showPleaseWait();" /></td>
+                    <td ID="btnSearchByAttorney" runat="server"><a href="/InvoiceSearchByAttorney.aspx">Search by Attorney</a></td>
+                </tr >
+                 <tr style="display:none; margin-bottom:5px;" id="rcbPatientsTR" runat="server">
+                    <th><label for="<%= rcbPatients.ClientID %>">Patients:</label></th>
+                    <td>
+                        <Telerik:RadComboBox ID="rcbPatients" runat="server" EmptyMessage="Please Select Patient!" AutoPostBack="true" OnSelectedIndexChanged="rcbPatients_SelectedIndexChanged" AllowCustomText="false"
+                        EnableLoadOnDemand="false"
+                        Filter="Contains" 
+                        MarkFirstMatch="true"
+                        Width="300px">
+                    </Telerik:RadComboBox>
+
+                    </td>
                 </tr>
             </tbody>
         </table>
+
         <p class="ErrorText"><asp:Literal ID="litError" runat="server" /></p>
-    </asp:Panel>
-    <div ID="divPatientsList" runat="server" visible="false">
-        <h2>Patients</h2>
-        <p><asp:Literal ID="litMultiplePatientsWithAccidentDate" runat="server" /></p>
-        <ul>
-            <asp:Repeater ID="rptPatients" runat="server" OnItemCommand="rptPatients_ItemCommand">
-                <ItemTemplate><li><asp:LinkButton runat="server" Text='<%# Eval("DisplayName") %>' CommandArgument='<%# Eval("ID") %>' CausesValidation="false" /></li></ItemTemplate>
-            </asp:Repeater>
-        </ul>
-    </div>
-    <div ID="divPatient" runat="server" visible="false">
-        <h2>Patient Information</h2>
+
+    <div ID="divPatient" style="margin-top:4%" runat="server" visible="false">
+        <div id="divPatientinformation" style="margin-top:4%" runat="server" visible="false">
+                    <h2>Patient Information</h2>
         <table class="Info" cellpadding="0" cellspacing="0">
             <tbody>
                 <tr>
@@ -129,8 +179,10 @@
             </tbody>
         </table>
         </div>
-        <Telerik:RadGrid ID="grdInvoices" runat="server" MasterTableView-DataKeyNames="ID" AutoGenerateColumns="false" OnNeedDataSource="grdInvoices_OnNeedDataSource" OnDataBound="grdInvoices_DataBound" AllowPaging="true" PageSize="20" ShowFooter="true">
-            <MasterTableView DataKeyNames="ID">
+        </div>
+        <div id="divInvoicesGrid" style="" runat="server" visible="false">
+                    <Telerik:RadGrid ID="grdInvoices" runat="server" MasterTableView-DataKeyNames="ID" AutoGenerateColumns="false" OnNeedDataSource="grdInvoices_OnNeedDataSource" OnDataBound="grdInvoices_DataBound" AllowPaging="true" AllowCustomPaging="true" PageSize="10" ShowFooter="true">
+                        <MasterTableView DataKeyNames="ID">
                 <Columns>
                     <Telerik:GridTemplateColumn HeaderText="Invoice #">
                         <HeaderStyle HorizontalAlign="Center" Width="6%" />
@@ -139,12 +191,21 @@
                     </Telerik:GridTemplateColumn>
                 </Columns>
                 <Columns>
-                    <Telerik:GridTemplateColumn HeaderText="Accident Date">
+                    <Telerik:GridTemplateColumn HeaderText="Accident Date" UniqueName="DateOfAccident">
                         <HeaderStyle HorizontalAlign="Center" Width="8%" />
                         <ItemStyle HorizontalAlign="Center" Width="8%" />
                         <ItemTemplate><%# ((DateTime)Eval("DateOfAccident")).ToString("MM/dd/yyyy") %></ItemTemplate>
                     </Telerik:GridTemplateColumn>
-                </Columns>
+                </Columns> 
+                <Columns>
+                 <Telerik:GridTemplateColumn HeaderText="Client Name" UniqueName="PatientName">
+                <HeaderStyle HorizontalAlign="Center" Width="8%" />
+                <ItemStyle HorizontalAlign="Center" Width="8%" />
+                <ItemTemplate>
+                    <%# Eval("PatientName") %>
+                </ItemTemplate>
+            </Telerik:GridTemplateColumn>
+            </Columns>
                 <Columns>
                     <Telerik:GridTemplateColumn HeaderText="Attorney">
                         <HeaderStyle HorizontalAlign="Left" Width="8%" />
@@ -273,6 +334,8 @@
                 </Columns>
             </MasterTableView>
         </Telerik:RadGrid>
+        </div>
+
         <%--<table style="margin-top: 20px" cellspacing="0" cellpadding="0" ID="tblInvoicesSubTotal" runat="server">
             <tbody>
                 <tr>
@@ -287,7 +350,21 @@
             </tbody>
         </table>--%>
     </div>
-
+    <div ID="divPatientsList" runat="server" visible="false">
+        <h2>Patients</h2>
+        <p><asp:Literal ID="litMultiplePatientsWithAccidentDate" runat="server" /></p>
+        <ul>
+            <asp:Repeater ID="rptPatients" runat="server" OnItemCommand="rptPatients_ItemCommand">
+                <ItemTemplate><li><asp:LinkButton runat="server" Text='<%# Eval("DisplayName") %>' CommandArgument='<%# Eval("ID") %>' CausesValidation="false" /></li></ItemTemplate>
+            </asp:Repeater>
+        </ul>
+    </div>
+<%--             </ContentTemplate>
+             <Triggers>
+        <asp:AsyncPostBackTrigger ControlID="rcbPatients" EventName="SelectedIndexChanged" />
+    </Triggers>
+</asp:UpdatePanel>--%>
+         </asp:Panel>
     <telerik:RadWindowManager ID="RadWindowManager" runat="server">
         <Windows>
             <telerik:RadWindow ID="rwClientPayoffQuotation" runat="server" VisibleStatusbar="false" VisibleTitlebar="false"
@@ -297,5 +374,5 @@
                 Height="200px" OnClientClose="OnClientClose" ReloadOnShow="false" BorderStyle="None" ShowContentDuringLoad="false">
             </telerik:RadWindow>
         </Windows>
-    </telerik:RadWindowManager>    
+    </telerik:RadWindowManager>
 </asp:Content>

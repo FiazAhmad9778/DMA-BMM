@@ -60,6 +60,7 @@ namespace BMM.Reports
             // 
             // accountsReceivableHistorySqlDataSource
             // 
+            this.accountsReceivableHistorySqlDataSource.CommandTimeout = 200;
             this.accountsReceivableHistorySqlDataSource.ConnectionString = "BMMConnectionString";
             this.accountsReceivableHistorySqlDataSource.Name = "accountsReceivableHistorySqlDataSource";
             this.accountsReceivableHistorySqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@StartDate", System.Data.DbType.DateTime, "=Parameters.StartDate.Value"));

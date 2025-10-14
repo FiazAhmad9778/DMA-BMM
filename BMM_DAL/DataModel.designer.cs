@@ -604,6 +604,7 @@ namespace BMM_DAL
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.procGetGeneralStatistics")]
 		public ISingleResult<procGetGeneralStatisticsResult> procGetGeneralStatistics([global::System.Data.Linq.Mapping.ParameterAttribute(Name="StartDate", DbType="Date")] System.Nullable<System.DateTime> startDate, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="EndDate", DbType="Date")] System.Nullable<System.DateTime> endDate, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="CompanyID", DbType="Int")] System.Nullable<int> companyID)
 		{
+			CommandTimeout = 200; // timeout in seconds, e.g. 2 minutes
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), startDate, endDate, companyID);
 			return ((ISingleResult<procGetGeneralStatisticsResult>)(result.ReturnValue));
 		}
@@ -4436,11 +4437,12 @@ namespace BMM_DAL
 		private bool _isComplete;
 		
 		private System.Nullable<int> _InvoicePhysicianID;
-		
+
 		private int _InvoiceAttorneyID;
 		
 		private int _InvoicePatientID;
-		
+		public string PatientName { get; set; }
+
 		private int _InvoiceTypeID;
 		
 		private System.Nullable<int> _TestInvoiceID;
@@ -11065,7 +11067,6 @@ namespace BMM_DAL
 				}
 			}
 		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompanyID", DbType="Int NOT NULL")]
 		public int CompanyID
 		{
@@ -17036,8 +17037,32 @@ namespace BMM_DAL
     partial void OnActiveChanged();
     partial void OnDateAddedChanging(System.DateTime value);
     partial void OnDateAddedChanged();
-    #endregion
-		
+		#endregion
+		public static List<Invoice> GetAllInvoices(bool fullLoad)
+		{
+			using (var db = new DataModelDataContext())
+			{
+				if (fullLoad)
+				{
+					DataLoadOptions options = new DataLoadOptions();
+
+					// load related entities if needed
+					options.LoadWith<Invoice>(i => i.InvoiceStatusType);
+					options.LoadWith<Invoice>(i => i.InvoiceType);
+					options.LoadWith<Invoice>(i => i.InvoicePatient);
+					options.LoadWith<Invoice>(i => i.Payments);
+					options.LoadWith<Invoice>(i => i.Comments);
+
+					db.LoadOptions = options;
+				}
+
+				// 🔑 no filtering by InvoiceTypeID
+				return db.Invoices
+						 .Where(i => i.Active) // only active invoices
+						 .ToList();
+			}
+		}
+
 		public TestInvoice()
 		{
 			this._Invoices = new EntitySet<Invoice>(new Action<Invoice>(this.attach_Invoices), new Action<Invoice>(this.detach_Invoices));

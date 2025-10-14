@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.33403.129
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28729.10
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BMM", "BMM\BMM.csproj", "{8087A80F-2EC2-4343-A260-05B94D2EF966}"
 EndProject
@@ -79,30 +79,6 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {357C03C6-FCD4-450C-8F6D-30942A04AFBD}
-	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 7
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://tfs2017:8080/tfs/webdev
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = BMM\\BMM.csproj
-		SccProjectName1 = BMM
-		SccLocalPath1 = BMM
-		SccProjectUniqueName2 = BMM_DAL\\BMM_DAL.csproj
-		SccProjectName2 = BMM_DAL
-		SccLocalPath2 = BMM_DAL
-		SccProjectUniqueName3 = BMM_BAL\\BMM_BAL.csproj
-		SccProjectName3 = BMM_BAL
-		SccLocalPath3 = BMM_BAL
-		SccProjectUniqueName4 = BMM.Reports\\BMM_Reports.csproj
-		SccProjectName4 = BMM.Reports
-		SccLocalPath4 = BMM.Reports
-		SccProjectUniqueName5 = InfiniedgeLibrary\\InfiniedgeLibrary.ExceptionHandling\\InfiniedgeLibrary.ExceptionHandling.csproj
-		SccProjectName5 = InfiniedgeLibrary/InfiniedgeLibrary.ExceptionHandling
-		SccLocalPath5 = InfiniedgeLibrary\\InfiniedgeLibrary.ExceptionHandling
-		SccProjectUniqueName6 = BMM.ReadyRoll\\BMM.ReadyRoll.sqlproj
-		SccProjectName6 = BMM.ReadyRoll
-		SccLocalPath6 = BMM.ReadyRoll
 	EndGlobalSection
 	GlobalSection(TestCaseManagementSettings) = postSolution
 		CategoryFile = BMM.vsmdi

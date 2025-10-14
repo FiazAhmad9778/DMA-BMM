@@ -32,6 +32,10 @@ namespace BMM
         #region Page_Load
         protected void Page_Load(object sender, EventArgs e)
         {
+            //if (Request.QueryString["clear"] == "1")
+            //{
+            //    Session["InvoiceSearchCriteria"] = null;
+            //}
             if (!IsPostBack)
             {
                 ConfigureFavicon();
@@ -222,5 +226,7 @@ namespace BMM
         #endregion
 
         #endregion
+
+       
     }
 }
