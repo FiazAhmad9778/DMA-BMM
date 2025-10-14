@@ -167,6 +167,7 @@
     <Content Include="Controls\UserControl_AttorneyTerms.ascx" />
     <Content Include="Controls\UserControl_Contacts.ascx" />
     <Content Include="AddEditTest.aspx" />
+    <Content Include="DBScript\Changes for Database.txt" />
     <Content Include="DBScript\Job_MarkInvoicesOverDue.sql" />
     <Content Include="DBScript\Job_UpdateLoanInterest.sql" />
     <Content Include="DBScript\procMarkInvoicesOverDue.sql" />

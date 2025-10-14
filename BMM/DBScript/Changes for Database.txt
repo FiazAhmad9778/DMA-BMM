@@ -1,0 +1,489 @@
+Alter These Procedure
+
+USE [DMA]
+GO
+/****** Object:  StoredProcedure [dbo].[procAccountsReceivableReport]    Script Date: 01/06/2025 5:56:09 pm ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+/******************************
+-- =============================================
+-- Author:		Aaron Jandle
+-- Create date: 3/19/2012
+-- Description:	Accounts Receivable Report Data
+-- =============================================
+**************************
+** Change History
+**************************
+** PR   Date         Author    Description 
+** --   ----------   -------   ------------------------------------
+** 1    03/19/2012   Aaron     Created proc
+** 2	03/22/2012	 Aaron	   Commented and verified function calcs 
+** 2	03/23/2012	 Aaron	   Fixed duplicate records, added UDFs for total calculations
+** 3	10/17/2012	 Aaron	   Made query faster by 40 seconds
+** 4	12/20/2012	 Czarina   Made modifications to the criteria to include test invoices because users do not mark as complete 		
+** 5    01/03/2013   Cherie    Made modification to the criteria to include all Balance Due > 0
+** 6	05/01/2017   Jason A   Added IsPastDue column, fixed PastDue logic
+*******************************/
+ALTER PROCEDURE [dbo].[procAccountsReceivableReport]
+	@StartDate datetime = null, 
+	@EndDate datetime = null,
+	@CompanyId int = -1,
+	@AttorneyId int = -1,
+	@StatementDate datetime = null
+AS
+BEGIN
+	SET NOCOUNT ON;
+	
+DECLARE @ClosedStatusTypeID INT = 2
+DECLARE @PrinciplePaymentTypeID INT = 1
+DECLARE @DepositPaymentTypeID INT = 3
+DECLARE @CreditPaymentTypeID INT = 5
+DECLARE @RefundPaymentTypeID INT = 4
+DECLARE @TestTypeID INT = 1
+DECLARE @SurgeryTypeID INT = 2
+if @CompanyId = 1
+begin
+(
+	SELECT
+		'Test' AS [Type],
+		I.InvoiceNumber AS InvoiceNumber,
+		CONVERT(varchar, dbo.f_GetFirstTestDate(I.ID), 1) AS [ServiceDate],
+		(dbo.f_GetFirstTestDate(I.ID) + I.ServiceFeeWaivedMonths) AS DateServiceFeeBegins,
+		dbo.f_GetTestProvidersAbbrByInvoiceAndDate(I.ID, dbo.f_GetFirstTestDate(I.ID)) AS Provider,
+		dbo.f_GetTestProcedure(I.ID, dbo.f_GetFirstTestDate(I.ID)) as ServiceName,
+		A.FirstName AS AttorneyFirstName,
+		A.LastName AS AttorneyLastName,
+		A.LastName + ', ' + A.FirstName AS AttorneyDisplayName,
+		InvF.Name AS FirmName,
+		InvP.FirstName AS PatientFirstName,
+		InvP.LastName AS PatientLastName,
+		InvP.LastName + ', ' + InvP.FirstName AS PatientDisplayName,
+		dbo.f_GetTestCostTotal(I.ID) AS TotalCost,
+		tis.InvoicePaymentTotal AS PaymentAmount,
+	    dbo.f_GetTestPPODiscountTotal(I.ID) AS PPODiscount,
+		tis.BalanceDue as BalanceDue,
+		tis.CumulativeServiceFeeDue as ServiceFeeDue,
+		tis.EndingBalance as EndingBalance,
+		tis.BalanceDue + tis.CumulativeServiceFeeDue AS TotalDue,
+		dbo.f_GetLastCommentFromInvoice(I.ID) As Comment,
+		I.isComplete AS InvoiceCompleted,
+		-- Change the DueDate(Maturity Date) to the first of the following month.
+		-- This is done to match the maturity date of the invoice on the EditInvoice.aspx
+	 	DateAdd(Month, 1, DateAdd(Month, DateDiff(Month, 0, tis.MaturityDate), 0)) As DueDate,
+		co.LongName as CompanyName,
+		tis.FirstTestDate as SortServiceDate,
+		I.InvoiceStatusTypeID as StatusType,
+		IsPastDue = case when DateAdd(Month, I.LoanTermMonths, dbo.f_GetFirstTestDate(I.ID)) <= Cast(@StatementDate as date) then 1 else 0 end
+	FROM Invoice I
+		JOIN InvoiceAttorney IA ON IA.ID=I.InvoiceAttorneyID AND IA.Active=1
+		join Attorney A on IA.AttorneyID = A.ID 
+		LEFT JOIN InvoiceFirm InvF ON InvF.ID=IA.InvoiceFirmID AND InvF.Active=1
+		JOIN InvoicePatient InvP ON InvP.ID=I.InvoicePatientID AND InvP.Active=1
+		outer apply dbo.f_GetTestInvoiceSummaryTableMinified(I.ID, @StatementDate) tis
+		INNER JOIN Company co ON I.CompanyID = co.ID AND co.Active = 1
+	WHERE I.InvoiceStatusTypeID != @ClosedStatusTypeID 
+		--AND I.isComplete = 1
+		AND tis.BalanceDue > 0 -- CCW:  12/20/2012  Customer does not mark testing invoices as complete, instead placeholder value of $1.00 is updated to signify that this invoice needs to appear on receivables report
+		AND I.Active = 1 AND I.CompanyID = @CompanyId AND I.InvoiceTypeID = @TestTypeID
+		AND (@AttorneyId = -1 or A.ID = @AttorneyId) and EndingBalance > 0 -- IF COMPANY ID = 1 (BMM) THEN SHOW JUST ENDING BALANCE GREATER THAN ZERO RECORDS
+		--AND @StartDate <= tis.FirstTestDate AND tis.FirstTestDate <= @EndDate
+		--AND @StartDate <= tis.MaturityDate AND tis.MaturityDate <= @EndDate
+)
+UNION
+(
+	SELECT
+		'Procedure' AS [Type],
+		I.InvoiceNumber AS InvoiceNumber,
+		CONVERT(varchar(1000),dbo.f_GetSurgeryDates(I.ID),1) AS [ServiceDate],
+		(dbo.f_GetFirstSurgeryDate(I.ID) + I.ServiceFeeWaivedMonths) As DateServiceFeeBegins,
+		dbo.f_GetSurgeryProvidersAbbrByInvoice(I.ID) AS Provider,
+		dbo.f_GetSurgeryProcedures(I.ID) as ServiceName,
+		A.FirstName AS AttorneyFirstName,
+		A.LastName AS AttorneyLastName,
+		A.LastName + ', ' + A.FirstName AS AttorneyName,
+		InvF.Name AS FirmName,
+		InvP.FirstName AS PatientFirstName,
+		InvP.LastName AS PatientLastName,
+		InvP.LastName + ', ' + InvP.FirstName As PatientName,
+		dbo.f_GetSurgeryCostTotal(I.ID) AS TotalCost,
+		sisum.InvoicePaymentTotal AS PaymentAmount,
+		dbo.f_GetSurgeryPPODiscountTotal(I.ID) AS PPODiscount,
+		sisum.BalanceDue as BalanceDue,
+		sisum.CumulativeServiceFeeDue as ServiceFeeDue,
+		sisum.BalanceDue + sisum.CumulativeServiceFeeDue as TotalDue,
+		sisum.EndingBalance as EndingBalance,
+		dbo.f_GetLastCommentFromInvoice(I.ID) As Comment,
+		I.isComplete AS InvoiceCompleted,
+		-- Change the DueDate(Maturity Date) to the first of the following month.
+		-- This is done to match the maturity date of the invoice on the EditInvoice.aspx
+	 	DateAdd(Month, 1, DateAdd(Month, DateDiff(Month, 0, sisum.MaturityDate), 0)) As DueDate,
+		co.LongName as CompanyName,
+		sisum.FirstSurgeryDate as SortServiceDate,
+		I.InvoiceStatusTypeID as StatusType,
+		IsPastDue = case when DateAdd(Month, I.LoanTermMonths, dbo.f_GetFirstSurgeryDate(I.ID)) <= Cast(@StatementDate as date) then 1 else 0 end
+	FROM Invoice I
+		JOIN InvoiceAttorney IA ON IA.ID=I.InvoiceAttorneyID AND IA.Active=1
+		join Attorney A on IA.AttorneyID = A.ID 
+		LEFT JOIN InvoiceFirm InvF ON InvF.ID=IA.InvoiceFirmID AND InvF.Active=1
+		JOIN InvoicePatient InvP ON InvP.ID=I.InvoicePatientID AND InvP.Active=1
+		outer apply dbo.f_GetSurgeryInvoiceSummaryTableMinified(I.ID, @StatementDate) sisum
+		LEFT JOIN Comments c ON I.ID = c.InvoiceID AND c.Active=1 AND c.isIncludedOnReports = 1
+		INNER JOIN Company co ON I.CompanyID = co.ID AND co.Active = 1
+	WHERE I.InvoiceStatusTypeID != @ClosedStatusTypeID AND I.isComplete = 1
+		AND I.Active = 1 AND I.CompanyID = @CompanyId AND I.InvoiceTypeID = @SurgeryTypeID
+		AND (@AttorneyId = -1 or A.ID = @AttorneyId) and EndingBalance > 0 -- IF COMPANY ID = 1 (BMM) THEN SHOW JUST ENDING BALANCE GREATER THAN ZERO RECORDS
+		--AND @StartDate <= sisum.FirstSurgeryDate AND sisum.FirstSurgeryDate <= @EndDate
+		--AND @StartDate <= sisum.MaturityDate AND sisum.MaturityDate <= @EndDate
+)
+
+order by AttorneyDisplayName
+end
+else if @CompanyId = 2
+begin
+(
+	SELECT
+		'Test' AS [Type],
+		I.InvoiceNumber AS InvoiceNumber,
+		dbo.f_GetTestDates(I.ID) AS [ServiceDate],
+		(dbo.f_GetFirstTestDate(I.ID) + I.ServiceFeeWaivedMonths) AS DateServiceFeeBegins,
+		dbo.f_GetTestProvidersAbbrByInvoice(I.ID) AS Provider,
+		dbo.f_GetTestProcedures(I.ID) as ServiceName,
+		A.FirstName AS AttorneyFirstName,
+		A.LastName AS AttorneyLastName,
+		A.LastName + ', ' + A.FirstName AS AttorneyDisplayName,
+		InvF.Name AS FirmName,
+		InvP.FirstName AS PatientFirstName,
+		InvP.LastName AS PatientLastName,
+		InvP.LastName + ', ' + InvP.FirstName AS PatientDisplayName,
+		dbo.f_GetTestCostTotal(I.ID) AS TotalCost,
+		tis.InvoicePaymentTotal AS PaymentAmount,
+	    dbo.f_GetTestPPODiscountTotal(I.ID) AS PPODiscount,
+		tis.BalanceDue as BalanceDue,
+		tis.CumulativeServiceFeeDue as ServiceFeeDue,
+		tis.BalanceDue + tis.CumulativeServiceFeeDue as EndingBalance,
+		tis.BalanceDue + tis.CumulativeServiceFeeDue AS TotalDue,
+		dbo.f_GetLastCommentFromInvoice(I.ID) As Comment,
+		I.isComplete AS InvoiceCompleted,
+		tis.MaturityDate As DueDate,
+		co.LongName as CompanyName,
+		tis.FirstTestDate as SortServiceDate,
+		I.InvoiceStatusTypeID as StatusType,
+		IsPastDue = case when tis.MaturityDate < Cast(getdate() as date) and i.InvoiceStatusTypeID != 1 then 1 else 0 end
+	FROM Invoice I
+		JOIN InvoiceAttorney IA ON IA.ID=I.InvoiceAttorneyID AND IA.Active=1
+		join Attorney A on IA.AttorneyID = A.ID 
+		LEFT JOIN InvoiceFirm InvF ON InvF.ID=IA.InvoiceFirmID AND InvF.Active=1
+		JOIN InvoicePatient InvP ON InvP.ID=I.InvoicePatientID AND InvP.Active=1
+		outer apply dbo.f_GetTestInvoiceSummaryTableMinified(I.ID, @StatementDate) tis
+		INNER JOIN Company co ON I.CompanyID = co.ID AND co.Active = 1
+	WHERE I.InvoiceStatusTypeID != @ClosedStatusTypeID 
+		--AND I.isComplete = 1
+		AND tis.BalanceDue > 0 -- CCW:  12/20/2012  Customer does not mark testing invoices as complete, instead placeholder value of $1.00 is updated to signify that this invoice needs to appear on receivables report
+		AND I.Active = 1 AND I.CompanyID = @CompanyId AND I.InvoiceTypeID = @TestTypeID
+		AND (@AttorneyId = -1 or A.ID = @AttorneyId)
+		--AND @StartDate <= tis.FirstTestDate AND tis.FirstTestDate <= @EndDate
+		AND tis.FirstTestDate BETWEEN @StartDate AND @EndDate	
+)
+UNION
+(
+	SELECT
+		'Procedure' AS [Type],
+		I.InvoiceNumber AS InvoiceNumber,
+		CONVERT(varchar(1000),dbo.f_GetSurgeryDates(I.ID),1) AS [ServiceDate],
+		(dbo.f_GetFirstSurgeryDate(I.ID) + I.ServiceFeeWaivedMonths) As DateServiceFeeBegins,
+		dbo.f_GetSurgeryProvidersAbbrByInvoice(I.ID) AS Provider,
+		dbo.f_GetSurgeryProcedures(I.ID) as ServiceName,
+		A.FirstName AS AttorneyFirstName,
+		A.LastName AS AttorneyLastName,
+		A.LastName + ', ' + A.FirstName AS AttorneyName,
+		InvF.Name AS FirmName,
+		InvP.FirstName AS PatientFirstName,
+		InvP.LastName AS PatientLastName,
+		InvP.LastName + ', ' + InvP.FirstName As PatientName,
+		dbo.f_GetSurgeryCostTotal(I.ID) AS TotalCost,
+		sisum.InvoicePaymentTotal AS PaymentAmount,
+		dbo.f_GetSurgeryPPODiscountTotal(I.ID) AS PPODiscount,
+		sisum.BalanceDue as BalanceDue,
+		sisum.CumulativeServiceFeeDue as ServiceFeeDue,
+		sisum.BalanceDue + sisum.CumulativeServiceFeeDue as EndingBalance,
+		sisum.BalanceDue + sisum.CumulativeServiceFeeDue as TotalDue,		
+		dbo.f_GetLastCommentFromInvoice(I.ID) As Comment,
+		I.isComplete AS InvoiceCompleted,
+		sisum.MaturityDate As DueDate,
+		co.LongName as CompanyName,
+		sisum.FirstSurgeryDate as SortServiceDate,
+		I.InvoiceStatusTypeID as StatusType,
+		IsPastDue = case when sisum.MaturityDate < Cast(getdate() as date) and i.InvoiceStatusTypeID != 1 then 1 else 0 end
+	FROM Invoice I
+		JOIN InvoiceAttorney IA ON IA.ID=I.InvoiceAttorneyID AND IA.Active=1
+		join Attorney A on IA.AttorneyID = A.ID 
+		LEFT JOIN InvoiceFirm InvF ON InvF.ID=IA.InvoiceFirmID AND InvF.Active=1
+		JOIN InvoicePatient InvP ON InvP.ID=I.InvoicePatientID AND InvP.Active=1
+		outer apply dbo.f_GetSurgeryInvoiceSummaryTableMinified(I.ID, @StatementDate) sisum
+		LEFT JOIN Comments c ON I.ID = c.InvoiceID AND c.Active=1 AND c.isIncludedOnReports = 1
+		INNER JOIN Company co ON I.CompanyID = co.ID AND co.Active = 1
+	WHERE I.InvoiceStatusTypeID != @ClosedStatusTypeID AND I.isComplete = 1
+		AND I.Active = 1 AND I.CompanyID = @CompanyId AND I.InvoiceTypeID = @SurgeryTypeID
+		AND (@AttorneyId = -1 or A.ID = @AttorneyId)
+		--AND @StartDate <= sisum.FirstSurgeryDate AND sisum.FirstSurgeryDate <= @EndDate
+		AND sisum.FirstSurgeryDate BETWEEN @StartDate AND @EndDate
+)
+order by AttorneyDisplayName
+end
+
+END
+---------------------------------------------------------------------------
+2nd Procedure
+
+USE [DMA]
+GO
+/****** Object:  StoredProcedure [dbo].[procGetGeneralStatistics]    Script Date: 01/06/2025 5:56:45 pm ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROCEDURE [dbo].[procGetGeneralStatistics]
+
+ @StartDate date,
+ @EndDate date,
+ @CompanyID int 
+
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+	DECLARE @InvoiceTestTypeID INT = 1
+	DECLARE @InvoiceSurgeryTypeID INT = 2
+	DECLARE @TestTypeMRIID INT = 2
+
+	
+	
+	--Get the invoice table plus the top test dates and surgery dates
+	declare @InvoicePlus table(ID int, InvoiceNumber int, CompanyID int, DateOfAccident datetime, InvoiceStatusTypeID int, InvoiceTypeID int, TestInvoiceID int, SurgeryInvoiceID int, Active bit, topTestDate datetime, topSurgeryDate datetime)
+
+	insert into @InvoicePlus
+	select ID,InvoiceNumber,CompanyID, DateOfAccident, InvoiceStatusTypeID, InvoiceTypeID, TestInvoiceID int, SurgeryInvoiceID int, Active,
+		(select top 1 TestDate
+			from TestInvoice as TI
+			inner join TestInvoice_Test as TIT on TI.ID = TIT.TestInvoiceID
+			inner join Invoice as I on TI.ID = I.TestInvoiceID
+			Where I.ID = Inv.ID
+			and I.Active = 1
+			and TI.Active = 1
+			and TIT.Active = 1
+			order by TestDate asc) as topTestDate,
+		(select top 1 SISD.ScheduledDate
+			from SurgeryInvoice as SI
+			inner join SurgeryInvoice_Surgery as SIS on SI.ID = SIS.SurgeryInvoiceID
+			inner join Invoice as I on SI.ID = I.SurgeryInvoiceID
+			inner join SurgeryInvoice_SurgeryDates as SISD on SIS.ID = SISD.SurgeryInvoice_SurgeryID
+			where I.ID = Inv.ID
+			and I.Active = 1
+			and SI.Active = 1
+			and SIS.Active = 1
+			and SISD.Active = 1
+			order by SISD.ScheduledDate asc) as topSurgeryDate
+	from Invoice as Inv
+
+
+	SELECT 
+	-- new code for total tests
+	(SELECT 
+					SUM(TIT.NumberOfTests) as TotalTests
+				FROM 
+					Attorney AS A
+					INNER JOIN InvoiceAttorney AS IA ON A.ID = IA.AttorneyID
+					INNER JOIN Invoice AS I ON I.InvoiceAttorneyID = IA.ID
+					INNER JOIN TestInvoice AS TI ON I.TestInvoiceID = TI.ID
+					INNER JOIN TestInvoice_Test AS TIT ON TI.ID = TIT.TestInvoiceID
+					INNER JOIN InvoiceProvider AS IP ON TIT.InvoiceProviderID = IP.ID
+					INNER JOIN Provider AS P ON IP.ProviderID = P.ID
+					INNER JOIN Company AS C ON I.CompanyID = C.ID
+				WHERE 
+					I.InvoiceTypeID = 1 -- Tests
+					AND A.CompanyID = @CompanyID
+					AND TIT.TestDate between @StartDate and @EndDate
+					AND TIT.NumberOfTests > 0
+			) AS TotalTests,
+			(SELECT COUNT(*)
+				FROM @InvoicePlus I
+					INNER JOIN TestInvoice TI ON TI.ID=I.TestInvoiceID AND TI.TestTypeID=@TestTypeMRIID
+				WHERE I.Active=1
+					AND I.CompanyID=@CompanyID
+					AND I.InvoiceTypeID=@InvoiceTestTypeID
+					AND ((CONVERT(DATE, I.topSurgeryDate, 112) BETWEEN @StartDate AND @EndDate) or (CONVERT(DATE, I.topTestDate, 112) BETWEEN @StartDate AND @EndDate))
+			) AS TotalMRIs,
+			-- New Code for total surgeries
+			(SELECT 
+			 COUNT(DISTINCT SISDs.ID) as TotalSurgeries
+				FROM 
+					Attorney AS A
+					INNER JOIN InvoiceAttorney AS IA ON A.ID = IA.AttorneyID
+					INNER JOIN Invoice AS I ON I.InvoiceAttorneyID = IA.ID
+					INNER JOIN SurgeryInvoice AS SI ON I.SurgeryInvoiceID = SI.ID
+					INNER JOIN SurgeryInvoice_Providers AS SIPs ON SI.ID = SIPs.SurgeryInvoiceID
+					INNER JOIN SurgeryInvoice_Surgery AS SIS ON SI.ID = SIS.SurgeryInvoiceID
+					INNER JOIN InvoiceProvider AS IP ON SIPs.InvoiceProviderID = IP.ID
+					INNER JOIN Provider AS P ON IP.ProviderID = P.ID
+					INNER JOIN SurgeryInvoice_SurgeryDates AS SISDs ON SIS.ID = SISDs.SurgeryInvoice_SurgeryID 
+					INNER JOIN Company AS C ON I.CompanyID = C.ID
+				WHERE 
+					I.InvoiceTypeID = 2 -- surgery
+					AND A.CompanyID = @CompanyID
+					AND SISDs.ScheduledDate between @StartDate and @EndDate
+			) AS TotalSurgeries,
+			(SELECT ISNULL(SUM(ISNULL(P.Amount, 0)), 0)
+				FROM Payments p
+					inner join Invoice i on i.ID = p.InvoiceID AND i.Active = 1
+				where Convert(date, p.DatePaid, 112) between @StartDate and @EndDate
+				and p.Active = 1 and i.CompanyID = @CompanyID)
+			 AS TotalAmountCollected,
+			(SELECT
+				(SELECT ISNULL(SUM(ISNULL(ti.DepositToProvider, 0) + ISNULL(ti.AmountPaidToProvider, 0)), 0)
+					FROM TestInvoice_Test ti
+						 inner join Test t on ti.TestID = t.ID
+						 where ti.Active = 1 and t.CompanyID = @CompanyID
+						 AND Convert(date, ti.Date, 112) BETWEEN @StartDate AND @EndDate)										
+				 +
+				(select SUM(spp.Amount)
+					from SurgeryInvoice_Provider_Payments spp
+						  inner join SurgeryInvoice_Providers sip on spp.SurgeryInvoice_ProviderID = sip.ID
+						  inner join InvoiceProvider ip on sip.InvoiceProviderID = ip.ID
+						  inner join Provider p on ip.ProviderID = p.ID
+						  where spp.Active = 1 and p.CompanyID = @CompanyID
+						  AND CONVERT(date, spp.DatePaid, 112) BETWEEN @StartDate AND @EndDate)
+				)
+			 AS TotalPaymentsMade														
+
+END
+-----------------------------------------------------
+
+Create this new stored procedure 
+
+USE [DMA]
+GO
+/****** Object:  StoredProcedure [dbo].[GetMonthlyCountsOfTestAndSurgeries]    Script Date: 01/06/2025 5:57:08 pm ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+Create PROCEDURE [dbo].[GetMonthlyCountsOfTestAndSurgeries]
+    @Year int = -1,
+    @CompanyID int = -1,
+    @AttorneyId int = -1
+AS
+BEGIN
+    DECLARE @SurgeryCounts TABLE (
+        SurgeryJanuary int,
+        SurgeryFebruary int,
+        SurgeryMarch int,
+        SurgeryApril int,
+        SurgeryMay int,
+        SurgeryJune int,
+        SurgeryJuly int,
+        SurgeryAugust int,
+        SurgerySeptember int,
+        SurgeryOctober int,
+        SurgeryNovember int,
+        SurgeryDecember int,
+        YearlyUniqueSurgeryCount int
+    );
+    
+    DECLARE @TestCounts TABLE (
+        TestJanuary int,
+        TestFebruary int,
+        TestMarch int,
+        TestApril int,
+        TestMay int,
+        TestJune int,
+        TestJuly int,
+        TestAugust int,
+        TestSeptember int,
+        TestOctober int,
+        TestNovember int,
+        TestDecember int,
+        TotalTests int
+    );
+    
+    -- Get surgery counts
+    INSERT INTO @SurgeryCounts
+    SELECT 
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 1 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 2 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 3 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 4 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 5 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 6 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 7 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 8 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 9 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 10 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 11 THEN SISDs.ID END),
+        COUNT(DISTINCT CASE WHEN MONTH(SISDs.ScheduledDate) = 12 THEN SISDs.ID END),
+        COUNT(DISTINCT SISDs.ID)
+    FROM 
+        Attorney AS A
+        INNER JOIN InvoiceAttorney AS IA ON A.ID = IA.AttorneyID
+        INNER JOIN Invoice AS I ON I.InvoiceAttorneyID = IA.ID
+        INNER JOIN SurgeryInvoice AS SI ON I.SurgeryInvoiceID = SI.ID
+        INNER JOIN SurgeryInvoice_Providers AS SIPs ON SI.ID = SIPs.SurgeryInvoiceID
+        INNER JOIN SurgeryInvoice_Surgery AS SIS ON SI.ID = SIS.SurgeryInvoiceID
+        INNER JOIN InvoiceProvider AS IP ON SIPs.InvoiceProviderID = IP.ID
+        INNER JOIN Provider AS P ON IP.ProviderID = P.ID
+        INNER JOIN SurgeryInvoice_SurgeryDates AS SISDs ON SIS.ID = SISDs.SurgeryInvoice_SurgeryID 
+        INNER JOIN Company AS C ON I.CompanyID = C.ID
+    WHERE 
+        I.InvoiceTypeID = 2 -- surgery
+        AND A.CompanyID = @CompanyID
+        AND YEAR(SISDs.ScheduledDate) = @Year;
+    
+    -- Get test counts
+    INSERT INTO @TestCounts
+    SELECT 
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 1 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 2 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 3 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 4 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 5 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 6 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 7 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 8 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 9 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 10 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 11 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(CASE WHEN MONTH(TIT.TestDate) = 12 THEN TIT.NumberOfTests ELSE 0 END),
+        SUM(TIT.NumberOfTests)
+    FROM 
+        Attorney AS A
+        INNER JOIN InvoiceAttorney AS IA ON A.ID = IA.AttorneyID
+        INNER JOIN Invoice AS I ON I.InvoiceAttorneyID = IA.ID
+        INNER JOIN TestInvoice AS TI ON I.TestInvoiceID = TI.ID
+        INNER JOIN TestInvoice_Test AS TIT ON TI.ID = TIT.TestInvoiceID
+        INNER JOIN InvoiceProvider AS IP ON TIT.InvoiceProviderID = IP.ID
+        INNER JOIN Provider AS P ON IP.ProviderID = P.ID
+        INNER JOIN Company AS C ON I.CompanyID = C.ID
+    WHERE 
+        I.InvoiceTypeID = 1 -- Tests
+        AND A.CompanyID = @CompanyID
+        AND YEAR(TIT.TestDate) = @Year
+        AND TIT.NumberOfTests > 0;
+    
+    -- Combine results
+    SELECT 
+        s.SurgeryJanuary, s.SurgeryFebruary, s.SurgeryMarch, s.SurgeryApril, 
+        s.SurgeryMay, s.SurgeryJune, s.SurgeryJuly, s.SurgeryAugust, 
+        s.SurgerySeptember, s.SurgeryOctober, s.SurgeryNovember, s.SurgeryDecember,
+        s.YearlyUniqueSurgeryCount,
+        t.TestJanuary, t.TestFebruary, t.TestMarch, t.TestApril,
+        t.TestMay, t.TestJune, t.TestJuly, t.TestAugust,
+        t.TestSeptember, t.TestOctober, t.TestNovember, t.TestDecember,
+        t.TotalTests
+    FROM 
+        @SurgeryCounts s
+        CROSS JOIN @TestCounts t;
+END
+
