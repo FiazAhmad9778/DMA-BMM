@@ -46,10 +46,12 @@ namespace BMM.Windows
                 rptClientPayoffQuotation.Visible = false;
 
                 FillComboBoxes();
-
-                var item = new Telerik.Web.UI.RadComboBoxItem(SelectedPatient.LastName + ", " + SelectedPatient.FirstName + (String.IsNullOrEmpty(SelectedPatient.SSN) ? String.Empty : " - " + SelectedPatient.SSN.Substring(SelectedPatient.SSN.Length - 4)), SelectedPatient.ID.ToString());
-                rcbName.Items.Add(item);
-                rcbName.SelectedIndex = 0;
+                if(SelectedPatient != null)
+                {
+                    var item = new Telerik.Web.UI.RadComboBoxItem(SelectedPatient.LastName + ", " + SelectedPatient.FirstName + (String.IsNullOrEmpty(SelectedPatient.SSN) ? String.Empty : " - " + SelectedPatient.SSN.Substring(SelectedPatient.SSN.Length - 4)), SelectedPatient.ID.ToString());
+                    rcbName.Items.Add(item);
+                    rcbName.SelectedIndex = 0;
+                }
             }
         }
         #endregion
@@ -94,9 +96,11 @@ namespace BMM.Windows
         private void FillComboBoxes()
         {
             //rcbFrom
-            string[] itemsList = { "Bobbee Weiskopf", "Rhonda Cuccia", "Inez Joachim", "Ryan Jobert", "Marcela Onstott" };
+           // string[] itemsList = { "Bobbee Weiskopf", "Rhonda Cuccia", "Inez Joachim", "Ryan Jobert", "Marcela Onstott" };
+            string[] itemsList = { "Ashley Berel", "Bobbee Weiskopf", "Ryan Jobert", "Marcela Onstott" };
             rcbFrom.DataSource = itemsList;
             rcbFrom.DataBind();
+            rcbFrom.SelectedIndex = 0;
         }
     }
 }

@@ -2095,8 +2095,16 @@ namespace BMM
             this.litPrincipaDeposits.Text = this.Invoice.PrincipalAndDepositPaid.ToString("c");
             this.litDeductions.Text = this.Invoice.AdditionalDeductions.ToString("c");
             this.litBalanceDue.Text = this.Invoice.BalanceDue.ToString("c");
-            this.litServiceFeeDue.Text = this.Invoice.InterestDue.ToString("c");
-            this.litEndingBalance.Text = this.Invoice.EndingBalance.ToString("c");
+            if(Invoice.StatusID == 2)
+            {
+                this.litServiceFeeDue.Text = "0.00";
+                this.litEndingBalance.Text = "0.00";
+            }
+            else
+            {
+                this.litServiceFeeDue.Text = this.Invoice.InterestDue.ToString("c");
+                this.litEndingBalance.Text = this.Invoice.EndingBalance.ToString("c");
+            }
             this.litServiceFeeReceived.Text = this.Invoice.ServiceFeeReceived.ToString("c");
             this.litCostOfGoods.Text = this.Invoice.CostOfGoodsSold.ToString("c");
             this.litRevenue.Text = this.Invoice.TotalRevenue.ToString("c");
@@ -2242,7 +2250,7 @@ namespace BMM
  
             // if the invoice already has an id
             if (this.Invoice.ID.HasValue)
-            {               
+            {
                 invoiceID = this.Invoice.ID.Value;
                 // update it
                 InvoiceClass.UpdateInvoice(this.CurrentUser.ID, this.Invoice.ID.Value, this.Invoice.StatusID, this.Invoice.IsComplete,
@@ -2254,6 +2262,7 @@ namespace BMM
             }
             else
             {
+              
                 // create it
                 invoiceID = InvoiceClass.CreateInvoice(this.CurrentUser.ID, this.CurrentUser.CompanyID, this.Invoice.TypeID, this.Invoice.StatusID,
                                                        this.Invoice.IsComplete, this.Invoice.DateOfAccident, this.Invoice.TestTypeID,
@@ -2262,7 +2271,8 @@ namespace BMM
                                                        this.Invoice.PaymentComments, this.Invoice.GeneralComments, this.Invoice.ClosedDate,
                                                        this.Invoice.DatePaid, this.Invoice.ServiceFeeWaived, this.Invoice.LossesAmount,
                                                        this.Invoice.YearlyInterest, this.Invoice.LoanTermMonths, this.Invoice.ServiceFeeWaivedMonths, this.Invoice.UseAttorneyTerms);
-            }           
+            }
+           
             return invoiceID;
         }
 

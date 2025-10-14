@@ -12,8 +12,20 @@ table.Info > tbody > tr > th
 {
     white-space: nowrap;
 }
-table.Info > tbody > tr + tr > th
-{
+
+.RadGrid .rgPager .rgCurrentPage span {
+    color: black !important;
+}
+.RadGrid .rgPager a:hover {
+    background-color: transparent; /* keep background clean */
+}
+
+.RadGrid .rgPager a:hover span {
+    color: black !important;
+}
+
+
+table.Info > tbody > tr + tr > th {
     text-align: right;
 }
 table.Info > tbody > tr + tr > th,

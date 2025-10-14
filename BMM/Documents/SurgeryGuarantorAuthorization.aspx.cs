@@ -9,6 +9,8 @@ using System.IO;
 using ASPPDFLib;
 using BMM_BAL;
 using BMM_DAL;
+using Spire.Doc;
+using Spire.Doc.Documents;
 
 namespace BMM.Documents
 {
@@ -94,8 +96,75 @@ namespace BMM.Documents
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Invoice != null && Provider != null)
-                BuildPDF();
+            {
+                string format = Request.QueryString["format"];
+
+                if (format == "word")
+                {
+                    BuildWord();
+                }
+                else
+                {
+                    BuildPDF();
+                }
+            }
         }
+        //private void BuildWord()
+        //{
+        //    // 1. Transform XML to HTML using XSLT
+        //    XslCompiledTransform transform = new XslCompiledTransform();
+        //    transform.Load(Server.MapPath(XMLPath) + "SurgeryGuarantorAuthorization.xsl");
+
+        //    MemoryStream htmlStream = new MemoryStream();
+        //    transform.Transform(new XPathDocument(new StringReader(SerializeToXML())), null, htmlStream);
+        //    htmlStream.Position = 0;
+        //    string htmlContent = new StreamReader(htmlStream).ReadToEnd();
+
+        //    // 2. Create Word document
+        //    Document doc = new Document();
+        //    Section section = doc.AddSection();
+        //    section.AddParagraph().AppendHTML(htmlContent);
+
+        //    MemoryStream wordStream = new MemoryStream();
+        //    doc.SaveToStream(wordStream, FileFormat.Docx);
+        //    Page.Response.Clear();
+        //    Page.Response.ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        //    Page.Response.AddHeader("Content-Disposition", "attachment; filename=GuarantorAuthorization.docx");
+        //    Page.Response.BinaryWrite(wordStream.ToArray());
+        //    Page.Response.End();
+        //}
+        private void BuildWord()
+        {
+            // 1. Transform XML to HTML using updated XSLT
+            XslCompiledTransform transform = new XslCompiledTransform();
+            transform.Load(Server.MapPath(XMLPath) + "SurgeryGuarantorAuthorization_word.xsl");
+
+            MemoryStream htmlStream = new MemoryStream();
+            transform.Transform(new XPathDocument(new StringReader(SerializeToXML())), null, htmlStream);
+            htmlStream.Position = 0;
+            string htmlContent = new StreamReader(htmlStream).ReadToEnd();
+
+            // 2. Create Word document and import HTML content
+            Document doc = new Document();
+            Section section = doc.AddSection();
+
+            // Optional: reduce top margin if needed
+            section.PageSetup.Margins.Left = 21.6f;   // 0.3 inch
+            section.PageSetup.Margins.Right = 21.6f;  // 0.3 inch
+            section.PageSetup.Margins.Top = 108f;      // 1.5 inches
+            section.AddParagraph().AppendHTML(htmlContent);
+
+            // 3. Output Word document
+            MemoryStream wordStream = new MemoryStream();
+            doc.SaveToStream(wordStream, FileFormat.Docx);
+            Page.Response.Clear();
+            Page.Response.ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+            Page.Response.AddHeader("Content-Disposition", "attachment; filename=GuarantorAuthorization.docx");
+            Page.Response.BinaryWrite(wordStream.ToArray());
+            Page.Response.End();
+        }
+
+
 
         private void BuildPDF()
         {
@@ -120,7 +189,7 @@ namespace BMM.Documents
             Page.Response.BinaryWrite(content);
             Page.Response.End();
         }
-
+        
         private string SerializeToXML()
         {
             System.Text.StringBuilder xml = new System.Text.StringBuilder();

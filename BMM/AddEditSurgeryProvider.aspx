@@ -167,8 +167,9 @@
     </div>
 
     <h1><asp:Literal ID="litAddEditHeader" runat="server" /></h1>
-
+        
     <span style="float:right"><asp:Button ID="btnGuarantorAuthorization" runat="server" OnClick="btnGuarantorAuthorization_Click" Text="Guarantor Authorization" /></span>
+    <span style="float:right"><asp:Button ID="btnGuarantorAuthorizationWord" runat="server" OnClick="btnGuarantorAuthorizationWord_Click"  Text="Guarantor Authorization Word" /></span>
 
     <table class="FormTable">
         <tbody>

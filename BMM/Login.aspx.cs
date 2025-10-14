@@ -48,6 +48,7 @@ namespace BMM
             litPasswordError.Visible = false;
             BMM_DAL.User myUser = UserClass.GetUserByEmailAndPassword(txtUsername.Text.Trim(), txtPassword.Text.Trim(), Company.ID, true);
 
+            
             if (myUser == null || myUser.CompanyID != Company.ID || !string.Equals(myUser.Password, txtPassword.Text.Trim()))
             {
                 litPasswordError.Visible = true;

@@ -226,6 +226,7 @@ namespace BMM.Reports
             this.discountReportSqlDataSource.CalculatedFields.Add(new Telerik.Reporting.CalculatedField("PercentTotalAmountWaived", typeof(decimal), "= IIf(Fields.TotalAmountDue <> 0, Fields.TotalAmountWaived / IIf(Fields.TotalAmou" +
             "ntDue <> 0, Fields.TotalAmountDue, 1) , 0)"));
             this.discountReportSqlDataSource.CalculatedFields.Add(new Telerik.Reporting.CalculatedField("AttorneyName", typeof(string), "= Fields.AttLastName + \", \" + Fields.AttFirstName"));
+            this.discountReportSqlDataSource.CommandTimeout = 200;
             this.discountReportSqlDataSource.ConnectionString = "BMMConnectionString";
             this.discountReportSqlDataSource.Name = "discountReportSqlDataSource";
             this.discountReportSqlDataSource.Parameters.Add(new Telerik.Reporting.SqlDataSourceParameter("@CompanyID", System.Data.DbType.Int32, "=Parameters.CompanyID.Value"));

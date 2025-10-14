@@ -170,6 +170,7 @@ namespace BMM_BAL
                         select a).FirstOrDefault();
             }
         }
+       
 
         #endregion
 
@@ -370,6 +371,118 @@ namespace BMM_BAL
             return retval;
         }
         #endregion
+        #region GetInvoicesByDateRangeAndType
+        public static InvoiceResult GetInvoicesByDateRangeAndType(
+     DateTime fromDate,
+    DateTime toDate,
+    int invoiceTypeId,
+    int companyId,
+    int skip,
+    int take)
+        {
+            using (DataModelDataContext db = new DataModelDataContext())
+            {
+                var dlo = new DataLoadOptions();
+                dlo.LoadWith<Invoice>(i => i.InvoiceAttorney);
+                dlo.LoadWith<Invoice>(i => i.InvoicePatient);
+                dlo.LoadWith<InvoicePatient>(p => p.Patient);
+                db.LoadOptions = dlo;
+                db.CommandTimeout = 180; // seconds
+                DateTime toDateExclusive = toDate.AddDays(1);
+
+                var testingQuery =
+                    from i in db.Invoices
+                    where i.CompanyID == companyId
+                          && i.Active
+                          && i.InvoiceTypeID == (int)BMM_BAL.InvoiceClass.InvoiceTypeEnum.Testing
+                          && i.InvoicePatient.Active
+                          && i.InvoicePatient.Patient.Active
+                    let minTestDate = i.TestInvoice.TestInvoice_Tests
+                                          .Where(t => t.Active)
+                                          .Min(t => (DateTime?)t.TestDate)
+                    where minTestDate >= fromDate && minTestDate < toDateExclusive
+                    select i;
+
+                var surgeryQuery =
+                    from i in db.Invoices
+                    where i.CompanyID == companyId
+                          && i.Active
+                          && i.InvoiceTypeID != (int)BMM_BAL.InvoiceClass.InvoiceTypeEnum.Testing
+                          && i.InvoicePatient.Active
+                          && i.InvoicePatient.Patient.Active
+                    let minSurgeryDate = (
+                        from s in i.SurgeryInvoice.SurgeryInvoice_Surgeries
+                        from e in db.SurgeryInvoice_SurgeryDates
+                        where e.SurgeryInvoice_SurgeryID == s.ID && e.Active
+                        select (DateTime?)e.ScheduledDate
+                    ).Min()
+                    where minSurgeryDate >= fromDate && minSurgeryDate < toDateExclusive
+                    select i;
+
+                var query = testingQuery.Union(surgeryQuery);
+
+
+
+                if (invoiceTypeId != 0)
+                {
+                    query = query.Where(i => i.InvoiceTypeID == invoiceTypeId);
+                }
+                // total count before paging
+                int totalCount = query.Select(i => i.ID).Count();
+
+                // paging query (must order before Skip/Take)
+                var pagedIds = query.OrderBy(i => i.ID).Skip(skip).Take(take).Select(i => i.ID).ToList();
+                var invoices = db.Invoices.Where(i => pagedIds.Contains(i.ID)).OrderBy(i => i.ID).ToList();
+                return new InvoiceResult
+                {
+                    Invoices = invoices,
+                    TotalCount = totalCount
+                };
+            }
+        }
+        public class InvoiceResult
+        {
+            public List<Invoice> Invoices { get; set; }
+            public int TotalCount { get; set; }
+        }
+        #endregion
+        #region GetPatientsByInvoiceDateRangeAndType
+        public static List<Patient> GetPatientsByInvoiceDateRangeAndType(
+            DateTime fromDate,
+            DateTime toDate,
+            int invoiceTypeId,
+            int companyId,
+            bool loadState = false)
+        {
+            List<Patient> retval;
+
+            DataLoadOptions options = new DataLoadOptions();
+            if (loadState) options.LoadWith<Patient>(p => p.State);
+
+            using (DataModelDataContext db = new DataModelDataContext() { LoadOptions = options })
+            {
+                var query = from i in db.Invoices
+                            where i.DateAdded.Date >= fromDate.Date
+                                   && i.DateAdded.Date <= toDate.Date
+                                   && i.CompanyID == companyId
+                                   && i.Active
+                                   && i.InvoicePatient.Active
+                                   && i.InvoicePatient.Patient.Active
+                            select i;
+
+                // Only filter by InvoiceTypeID if a specific value is selected
+                if (invoiceTypeId != 0)
+                {
+                    query = query.Where(i => i.InvoiceTypeID == invoiceTypeId);
+                }
+
+                retval = query.Select(i => i.InvoicePatient.Patient).Distinct().ToList();
+            }
+
+            return retval;
+        }
+        #endregion
+
 
         #region DeletePatient
         /// <summary>
